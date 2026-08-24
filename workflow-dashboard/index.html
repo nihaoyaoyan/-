@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书内容工作流看板 v3.7</title>
+<style>
+  :root{
+    --ink:#18202a; --muted:#66707d; --faint:#8b94a0;
+    --bg:#f5f6f8; --card:#ffffff; --line:#e6e9ee;
+    --accent:#cf3f4f; --ok:#2f855a; --warn:#b7791f; --info:#2b6cb0; --vio:#6b46c1;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14px; line-height:1.55;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 20px 48px;}
+
+  /* ---------- header ---------- */
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap;}
+  .brand h1{font-size:22px;font-weight:700;letter-spacing:.5px;}
+  .brand .sub{color:var(--muted);font-size:12.5px;margin-top:2px;}
+  .ver{text-align:right;}
+  .pill{
+    display:inline-block;background:var(--accent);color:#fff;font-weight:700;
+    padding:3px 12px;border-radius:999px;font-size:14px;letter-spacing:.5px;
+  }
+  .ver .date{display:block;color:var(--muted);font-size:12px;margin-top:4px;}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    display:flex;gap:4px;background:#eceef2;border-radius:10px;padding:4px;
+    margin-bottom:18px;overflow-x:auto;
+  }
+  .tabs button{
+    flex:1;min-width:110px;border:none;background:transparent;color:var(--muted);
+    font-size:13.5px;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600;
+    white-space:nowrap;transition:all .15s;
+  }
+  .tabs button:hover{color:var(--ink);}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,30,50,.08);}
+  .tab{display:none;}
+  .tab.active{display:block;}
+
+  /* ---------- generic ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;}
+  h2.sec{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  h2.sec::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent);display:inline-block;}
+  h3.sub{font-size:13.5px;font-weight:700;margin:16px 0 8px;color:var(--ink);}
+  .note{color:var(--muted);font-size:12.5px;}
+  .tag-new{
+    display:inline-block;background:#fdeef0;color:var(--accent);font-size:11px;font-weight:700;
+    border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px;
+  }
+
+  /* ---------- kpi ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}
+  .kpi .v{font-size:22px;font-weight:800;line-height:1.2;}
+  .kpi .v.accent{color:var(--accent);}
+  .kpi .k{color:var(--muted);font-size:12px;margin-top:3px;}
+
+  /* ---------- principles ---------- */
+  .prin{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;}
+  .p-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfcfd;}
+  .p-item b{display:block;font-size:13.5px;margin-bottom:3px;}
+  .p-item span{color:var(--muted);font-size:12.5px;display:block;}
+  .p-item.hl{background:#fff7f8;border-color:#f3cdd2;}
+
+  /* ---------- gate flow ---------- */
+  .gate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .gate .g{
+    background:#f4f6f9;border:1px solid var(--line);border-radius:9px;
+    padding:8px 14px;font-size:13px;font-weight:600;
+  }
+  .gate .g small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;}
+  .gate .arr{color:var(--faint);font-size:16px;font-weight:700;}
+  .gate .g.final{background:#eefaf2;border-color:#bfe6cd;color:#22543d;}
+
+  /* ---------- checklist ---------- */
+  .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;}
+  .outs .o{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fbfcfd;font-size:13px;}
+  .outs .o i{font-style:normal;color:var(--ok);font-weight:800;}
+  .outs .o small{color:var(--muted);}
+
+  /* ---------- channels ---------- */
+  .cp0{
+    background:#fffbea;border:1px solid #f1df9a;border-radius:var(--radius);
+    padding:13px 16px;margin-bottom:16px;font-size:13px;
+  }
+  .cp0 b{color:#744210;}
+  .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+  .lane{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;border-top:4px solid var(--info);}
+  .lane.b{border-top-color:var(--ok);}
+  .lane.c{border-top-color:var(--vio);}
+  .lane h4{font-size:14.5px;margin-bottom:2px;}
+  .lane .fit{color:var(--muted);font-size:12px;margin-bottom:12px;}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #edf0f4;}
+  .step:last-child{border-bottom:none;}
+  .step .n{
+    flex:none;width:22px;height:22px;border-radius:50%;background:#eef2f7;color:#3d4b5c;
+    font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .step b{font-size:13px;display:block;}
+  .step p{color:var(--muted);font-size:12.3px;margin-top:2px;}
+  .lane.c .step .n{background:#f1ecfa;color:var(--vio);}
+
+  /* ---------- rules (details) ---------- */
+  details.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;}
+  details.grp summary{
+    cursor:pointer;padding:12px 18px;font-size:13.5px;font-weight:700;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  details.grp summary::-webkit-details-marker{display:none;}
+  details.grp summary::after{content:"+";color:var(--faint);font-size:17px;font-weight:400;}
+  details.grp[open] summary::after{content:"−";}
+  details.grp summary .cnt{color:var(--faint);font-weight:400;font-size:12px;margin-left:8px;}
+  .grp-body{padding:0 18px 16px;}
+
+  /* ---------- tables ---------- */
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px;}
+  table{width:100%;border-collapse:collapse;font-size:12.6px;background:#fff;}
+  th{
+    text-align:left;padding:8px 10px;background:#fafbfc;color:var(--muted);
+    font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line);
+  }
+  td{padding:7px 10px;border-bottom:1px solid #f1f3f6;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fcfdfe;}
+  td.strong{font-weight:700;}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
+  th.num{text-align:right;}
+  .ell{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .chip{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11.5px;white-space:nowrap;}
+  .chip.ref-a{background:#e9f7ef;color:#22543d;}
+  .chip.ref-b{background:#f3effc;color:#553c9a;}
+  .chip.ref-n{background:#f1f3f6;color:var(--muted);}
+  .chip.live{background:#e9f7ef;color:#22543d;}
+  .chip.dead{background:#f5f5f6;color:var(--faint);}
+  .chip.best{background:#fdf6e3;color:#975a16;}
+
+  /* ---------- history filters ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+  .filters .seg{display:flex;background:#eceef2;border-radius:8px;padding:3px;}
+  .filters .seg button{
+    border:none;background:transparent;color:var(--muted);padding:5px 13px;
+    font-size:12.5px;border-radius:6px;cursor:pointer;font-weight:600;
+  }
+  .filters .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,30,50,.08);}
+  .filters select,.filters input[type=search]{
+    border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;
+    background:#fff;color:var(--ink);outline-color:var(--accent);
+  }
+  .filters .count{margin-left:auto;color:var(--muted);font-size:12.5px;}
+
+  /* ---------- formula bars ---------- */
+  .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 22px;}
+  .bar{display:flex;align-items:center;gap:9px;font-size:12.5px;}
+  .bar .lbl{flex:none;width:104px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bar .track{flex:1;height:12px;background:#f0f2f5;border-radius:6px;overflow:hidden;}
+  .bar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#e57373,#cf3f4f);}
+  .bar .n{flex:none;width:20px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+  /* ---------- loop tab ---------- */
+  .loop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;}
+  ol.loop{padding-left:20px;color:var(--ink);font-size:13px;}
+  ol.loop li{margin-bottom:6px;}
+  ol.loop li small{color:var(--muted);}
+  ul.plain{padding-left:18px;font-size:13px;}
+  ul.plain li{margin-bottom:5px;color:var(--ink);}
+  ul.plain li small{color:var(--muted);}
+  .quote{
+    background:#f8f9fb;border:1px dashed #d6dbe2;border-radius:9px;
+    padding:10px 14px;font-size:13px;color:#333c48;margin-top:8px;
+  }
+  .thr{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+  .thr .t{flex:1;min-width:140px;background:#fbfcfd;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12.5px;}
+  .thr .t b{display:block;font-size:14px;}
+  .thr .t span{color:var(--muted);}
+
+  footer{margin-top:26px;color:var(--faint);font-size:12px;text-align:center;}
+  footer code{background:#eceef2;border-radius:4px;padding:1px 6px;font-size:11.5px;color:var(--muted);}
+
+  @media (max-width:720px){
+    .topbar{align-items:flex-start;}
+    .ver{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= header ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>小红书内容工作流看板</h1>
+      <div class="sub">鲜水湾系 · 流程以 workflow-v3.md 为准 · 规则以 rules-registry.md 为准</div>
+    </div>
+    <div class="ver">
+      <span class="pill">v3.7</span>
+      <span class="date">2026-08-24 更新</span>
+    </div>
+  </header>
+
+  <!-- ================= tabs ================= -->
+  <nav class="tabs">
+    <button class="on" data-tab="overview">总览</button>
+    <button data-tab="channels">三通道流程</button>
+    <button data-tab="rules">规则登记表</button>
+    <button data-tab="history">标题历史</button>
+    <button data-tab="loop">效果闭环</button>
+  </nav>
+
+  <!-- ================= TAB 1 总览 ================= -->
+  <section class="tab active" id="tab-overview">
+
+    <div class="kpis">
+      <div class="kpi"><div class="v accent" id="kpi-ver">v3.7</div><div class="k">当前版本 · 本次更新接入去AI味规范</div></div>
+      <div class="kpi"><div class="v">6<span style="font-size:13px;font-weight:600;"> 项</span></div><div class="k">输出强制清单 · 缺一即未完成</div></div>
+      <div class="kpi"><div class="v" id="kpi-live">-</div><div class="k">去重窗口内有效标题（7天TTL）</div></div>
+      <div class="kpi"><div class="v" id="kpi-filled">-</div><div class="k">已回填效果数据的笔记数</div></div>
+      <div class="kpi"><div class="v" id="kpi-ctr">-</div><div class="k">平均点击率（已回填样本）</div></div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">交付前闸口（每条笔记必过，逐道通过方可交付）</h2>
+      <div class="gate">
+        <div class="g">① 合规检查<small>对照规则登记表逐项核查</small></div>
+        <span class="arr">→</span>
+        <div class="g">② 三感六度<small>六维评强弱，≥3项为强</small></div>
+        <span class="arr">→</span>
+        <div class="g">③ 去AI味四检<small>收尾 / 对称 / 书面 / emoji，全过</small></div>
+        <span class="arr">→</span>
+        <div class="g final">交付<small>不过当场修复后复检</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">设计原则（11条）</h2>
+      <div class="prin" id="prins"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">输出强制清单（6项）</h2>
+      <div class="outs">
+        <div class="o"><i>1</i><span>标题 ≤20字，单独一行给出，不放复制代码块</span></div>
+        <div class="o"><i>2</i><span>正文 300-350字，全程第一人称，按去AI味规范生成 <small>（rules-registry 第10节）</small></span></div>
+        <div class="o"><i>3</i><span>标签10个，与正文同代码块、紧跟正文末尾，一行输出一键复制</span></div>
+        <div class="o"><i>4</i><span>配图建议2条（细节图 + 场景图）</span></div>
+        <div class="o"><i>5</i><span>合规检查结果，对照规则登记表逐项列出</span></div>
+        <div class="o"><i>6</i><span>三感六度自查表 + 去AI味四检 <small>（六度≥3强 且 四检全过）</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">去AI味四检速览 <span class="tag-new">v3.7 新增</span></h2>
+      <div class="tw"><table>
+        <thead><tr><th>检项</th><th>判定问题</th><th>不过时的修复动作</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">收尾检</td><td>有无对仗金句、升华腔总结？</td><td>落回具体动作或下一顿安排</td></tr>
+          <tr><td class="strong">对称检</td><td>有无等长等构排比、编号罗列卖点？</td><td>自然段串联，段落长短错落重写</td></tr>
+          <tr><td class="strong">书面检</td><td>有无命中书面词替换表的词？</td><td>然而→可/不过；首先其次→时间线或口语串联</td></tr>
+          <tr><td class="strong">emoji检</td><td>有无超密、同篇重复、位置雷同？</td><td>每段最多1个，同emoji不复用，位置逐篇错开</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:9px;">二元判定（过/不过）不打分，不过项须附原文短句证据；细则见 rules-registry.md 第10节。</p>
+    </div>
+
+  </section>
+
+  <!-- ================= TAB 2 三通道 ================= -->
+  <section class="tab" id="tab-channels">
+
+    <div class="cp0">
+      <b>检查点0 · 前置确认（三条通道都必须先过）：</b>
+      ① 产品确认：未说冰鲜默认冷冻（智利轮切），表述模糊必须先问，一条笔记只宣传一种规格一个价格；
+      ② 规则加载：禁宣词 / 禁人群组合 / 术语规范逐项核对；
+      ③ 去重加载：读取 title_history.json，标记7天内已用句式与标题；
+      ④ 语气确认：每次必问素人口吻还是商家口吻，禁止默认或猜测。
+    </div>
+
+    <div class="lanes">
+      <div class="lane">
+        <h4>Channel A · 完整流程</h4>
+        <div class="fit">适用：只给产品或方向，未指定标题/样稿</div>
+        <div class="step"><span class="n">1</span><div><b>选择产品</b><p>通过检查点0</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>买点 → 人群 → 场景</b><p>从三维映射表选取，自动过滤禁人群组合</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>生成10条选题+标题</b><p>前10字嵌S/A级词；对照历史去重；≤20字；按句式权重分配（主力合计≥4条，购买力反差≤1条，疑问互动≤1条）；开头3字不重复</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>用户选定1-3条标题</b><p>等待确认后再继续</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>生成正文+标签+配图建议</b><p>结构按映射表；语气按检查点0确认结果；标签按S/A/B/C配比；记录封面公式类型供胜率统计；正文按去AI味规范生成（自然段串联/节奏配比/替换表/emoji密度）</p></div></div>
+        <div class="step"><span class="n">6</span><div><b>合规检查 + 三感六度 + 去AI味四检</b><p>六度≥3项强；四检全过方可交付，不过当场修复复检</p></div></div>
+        <div class="step"><span class="n">7</span><div><b>写入历史</b><p>标题+公式+句式+封面类型写入 title_history.json，过期日期+7天</p></div></div>
+        <div class="step"><span class="n">8</span><div><b>效果回填</b><p>发布后7天内回填（见效果闭环）</p></div></div>
+      </div>
+
+      <div class="lane b">
+        <h4>Channel B · 快速通道</h4>
+        <div class="fit">适用：直接给出标题 / 钩子 / 样稿方向</div>
+        <div class="step"><span class="n">1</span><div><b>产品确认</b><p>检查点0全套执行，模糊必问</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>反查定位</b><p>从钩子反推公式类型+买点+人群+场景</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>直接生成</b><p>正文+10标签+配图建议；正文同步执行去AI味规范；指定库外语气时先索取定义</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>合规检查 + 三感六度自查</b><p>同 Channel A Step 6（含去AI味四检）</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>写入历史</b><p>同 Channel A Step 7（含句式与封面类型）</p></div></div>
+        <div class="step"><span class="n">6</span><div><b>效果回填</b><p>同 Channel A Step 8</p></div></div>
+      </div>
+
+      <div class="lane c">
+        <h4>Channel C · 仿写 / 改写通道</h4>
+        <div class="fit">适用：提供参考笔记（同行/跨行业）要求仿写为本产品笔记</div>
+        <div class="step"><span class="n">1</span><div><b>产品确认 + 参考笔记接收</b><p>检查点0全套（语气确认不豁免）；确认同行/跨行业</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>参考笔记拆解</b><p>结构骨架/句式/情绪节奏/钩子词位置；品类词、人群词、价格、资质宣称及参考稿自身的AI味元素均属不可迁移项</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>通道判定</b><p>同行仿写：改写强度拉满防搬运；跨行业仿写：只借结构与情绪节奏，做品类词映射防语境错位</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>合规强制替换</b><p>违规表述一律替换为本品类合规表达；品类/人群/场景词映射本品类词库；标题前10字仍嵌本品类S/A级词</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>生成</b><p>标题+正文+10标签+配图建议；7天去重；借结构不抄文字：与原文连续重合≤7字，标题相似度≤70%；正文执行去AI味规范</p></div></div>
+        <div class="step"><span class="n">6</span><div><b>合规检查 + 三感六度自查</b><p>同 Channel A Step 6（含去AI味四检）</p></div></div>
+        <div class="step"><span class="n">7</span><div><b>写入历史（带来源）</b><p>同 Channel A Step 7，另加 reference 字段 + reference_source 备注（可选）</p></div></div>
+        <div class="step"><span class="n">8</span><div><b>效果回填</b><p>同 Channel A Step 8；月度复盘按 reference 分组对比胜率</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">标题公式 → 正文结构映射表</h2>
+      <div class="tw"><table>
+        <thead><tr><th>标题公式</th><th>推荐正文结构</th><th>推荐语气</th></tr></thead>
+        <tbody>
+          <tr><td>价格冲击型</td><td>消费降级型</td><td>商家口吻</td></tr>
+          <tr><td>亲情故事型</td><td>主理人故事型</td><td>商家口吻</td></tr>
+          <tr><td>时间打卡型</td><td>用户分享型</td><td>用户口吻</td></tr>
+          <tr><td>人群痛点型</td><td>用户分享型</td><td>用户口吻</td></tr>
+          <tr><td>悬念反常识型</td><td>反常识认知型</td><td>用户口吻</td></tr>
+          <tr><td>产地稀缺型</td><td>销量背书型</td><td>商家口吻</td></tr>
+          <tr><td>爆单反馈型</td><td>销量背书型</td><td>商家口吻</td></tr>
+          <tr><td>极致夸赞型</td><td>用户分享型</td><td>用户口吻</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:9px;">推荐语气仅作参考，最终以检查点0用户确认为准。</p>
+    </div>
+
+  </section>
+
+  <!-- ================= TAB 3 规则登记表 ================= -->
+  <section class="tab" id="tab-rules">
+    <p class="note" style="margin-bottom:12px;">以下为 rules-registry.md 摘要视图，冲突时以文档为准。点击分组展开。</p>
+
+    <details class="grp">
+      <summary>第1节 · 产品禁宣规则<span class="cnt">7条 + 资质例外</span></summary>
+      <div class="grp-body">
+        <div class="tw"><table>
+          <thead><tr><th>#</th><th>产品</th><th>禁止宣传内容</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>智利轮切三文鱼（冷冻）</td><td>"可生食""无寄生虫""刺身级""生食"</td><td>冷冻产品不符合生食标准</td></tr>
+            <tr><td>2</td><td>全部产品</td><td>极值词：最好、第一、唯一、极致、天花板</td><td>平台合规红线</td></tr>
+            <tr><td>3</td><td>全部产品</td><td>功效词：减肥、瘦身、燃脂、美白、排毒</td><td>平台合规红线</td></tr>
+            <tr><td>4</td><td>全部产品</td><td>虚假承诺：临床验证、医学证明、X天瘦X斤</td><td>平台合规红线</td></tr>
+            <tr><td>5</td><td>全部产品</td><td>诱导行为：加微信、私信我、点关注抽奖</td><td>平台合规红线</td></tr>
+            <tr><td>6</td><td>全部产品</td><td>口水词：种草、安利、分享给大家、真的绝了、yyds</td><td>平台调性</td></tr>
+            <tr><td>7</td><td>全部产品</td><td>模糊号召：心动就下单、冲冲冲、赶紧下单</td><td>结尾必须是具体动作</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="sub">1.1 可宣传资质（持证卖点）</h3>
+        <ul class="plain">
+          <li>冰鲜三文鱼（挪威）：可生食、无寄生虫、带溯源码（仅限冰鲜）</li>
+          <li>盐田虾：有机认证、无抗认证，表述须与证书一致，不得延伸功效承诺</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>第2-3节 · 禁人群组合 + 术语规范<span class="cnt">1条 + 6项术语</span></summary>
+      <div class="grp-body">
+        <ul class="plain">
+          <li><b>禁人群：</b>轮切三文鱼（冷冻）× 高性价比 × 大学生（学校不可做饭）；冰鲜不受限</li>
+          <li><b>物流：</b>顺丰包邮（禁写顺丰冷链包邮 / 顺丰特快 / 顺丰冷链）</li>
+          <li><b>规格：</b>一条笔记只宣传一种规格、一个价格</li>
+          <li><b>标题：</b>≤20字</li>
+          <li><b>人称：</b>全程第一人称（我/我家），禁"这款产品""该产品"</li>
+          <li><b>符号：</b>禁用破折号</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>第4节 · 语气库<span class="cnt">账号人设 + 4种语气 + 生活化通用要求</span></summary>
+      <div class="grp-body">
+        <ul class="plain">
+          <li><b>账号人设（本体声音）：</b>海鲜二代毕业回家帮爸妈卖海鲜，源头供应链、产地直发、实在价；第一人称"我"，爸妈生意做信任背书，不打官腔不堆营销词</li>
+          <li><b>商家口吻：</b>真诚劝退 + ✅适合谁 + 数据背书 +"我家"自称</li>
+          <li><b>用户口吻：</b>身份代入开场 + 全程第一人称 + 具体细节 + 口语化收尾</li>
+          <li><b>沂蒙山下语气（借鉴）：</b>短句分行、回购叙事、具体数字与场景、横向对比、"~"收尾无堆emoji；只借语气不借人设，人设替换为本账号</li>
+          <li><b>蒸馏语气：</b>待用户提供定义后登记</li>
+        </ul>
+        <div class="quote">通用生活化要求：用生活细节、时间点、感官描写带出卖点，硬信息嵌进叙事；避免书面腔与说明书式罗列，卖点不用编号罗列一律自然段串联（细则见第10节）；多写"发生了什么"，少写"产品有什么"。每次生成前必问素人口吻/商家口吻，禁止默认。</div>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>第5-6节 · 封面公式库 + 默认值规则<span class="cnt">4种公式 + 4条默认值</span></summary>
+      <div class="grp-body">
+        <div class="tw"><table>
+          <thead><tr><th>封面公式</th><th>构图</th><th>适配选题</th></tr></thead>
+          <tbody>
+            <tr><td>产品+价格型</td><td>产品大图占主体 + 价格大字</td><td>价格冲击、消费降级</td></tr>
+            <tr><td>分装收纳型</td><td>冰箱分装码放整齐</td><td>囤货、带饭、时间打卡</td></tr>
+            <tr><td>减脂餐型</td><td>成品餐摆盘</td><td>人群痛点、教程</td></tr>
+            <tr><td>冰箱美学型</td><td>冰箱囤货/开箱氛围感</td><td>开箱、极致夸赞</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:8px;">v3.5起封面仅选定公式类型记录供胜率统计，不再单独输出封面方案。默认值：未说明冰鲜→冷冻轮切；模糊→必须先问；未指定语气→必问；未指定规格→必问。</p>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>第7节 · 标题句式库（数据验证）<span class="cnt">4种句式 + 权重</span></summary>
+      <div class="grp-body">
+        <div class="tw"><table>
+          <thead><tr><th>句式</th><th>示例</th><th class="num">阅读率</th><th class="num">单篇进店</th><th class="num">单篇加购</th><th>当前权重</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">以为结果体</td><td>「以为没多少，结果够吃一周」</td><td class="num">7.18%</td><td class="num strong">7.37（第1）</td><td class="num strong">4.26（第1）</td><td><span class="chip best">主力 每周≥3条</span></td></tr>
+            <tr><td class="strong">商量推出体</td><td>「跟老爸商量后，决定推出独居小包装」</td><td class="num">7.12%</td><td class="num">6.40</td><td class="num">3.23</td><td><span class="chip best">主力 每周≥3条</span></td></tr>
+            <tr><td class="strong">购买力反差体</td><td>「真的低估了300块的购买力」</td><td class="num">6.42%</td><td class="num">6.48</td><td class="num">2.56</td><td><span class="chip">已饱和 每周≤1条</span></td></tr>
+            <tr><td class="strong">疑问互动体</td><td>疑问式开场</td><td class="num strong">9.29%</td><td class="num">6.31</td><td class="num">1.65（最低）</td><td><span class="chip">少用 仅互动目标</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>第8节 · 钩子词库（数据验证）<span class="cnt">6词 · 基准单篇进店5.29</span></summary>
+      <div class="grp-body">
+        <div class="tw"><table>
+          <thead><tr><th>钩子词</th><th>类型</th><th class="num">笔记数</th><th class="num">单篇进店</th><th class="num">单篇加购</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">整条</td><td>真实量词</td><td class="num">16</td><td class="num strong">10.88</td><td class="num">3.38</td></tr>
+            <tr><td class="strong">三文鱼</td><td>品类词</td><td class="num">42</td><td class="num">8.05</td><td class="num">2.74</td></tr>
+            <tr><td class="strong">健身</td><td>场景词</td><td class="num">14</td><td class="num">7.86</td><td class="num">2.36</td></tr>
+            <tr><td class="strong">斤</td><td>真实量词</td><td class="num">29</td><td class="num">6.83</td><td class="num">2.62</td></tr>
+            <tr><td class="strong">爸妈</td><td>人设词</td><td class="num">20</td><td class="num">6.55</td><td class="num">2.55</td></tr>
+            <tr><td class="strong">商量</td><td>信任动作词</td><td class="num">39</td><td class="num">6.49</td><td class="num strong">3.23（最高）</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:8px;">标题优先「真实量词 + 具体场景/品类词」组合，高效钩子词的共同点是具体、可验证；空洞促销表达效率普遍靠后。</p>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>第9节 · 三感六度发布前自查<span class="cnt">≥3项为强方可交付</span></summary>
+      <div class="grp-body">
+        <div class="tw"><table>
+          <thead><tr><th>维度</th><th>强的判定要点</th><th>弱的典型症状</th><th>修复抓手</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">受众精准度</td><td>开头3秒让目标人群知道"是给我看的"</td><td>开头泛泛谈产品</td><td>钩子词库：人群/场景词前置</td></tr>
+            <tr><td class="strong">兴趣激发度</td><td>悬念、反差、稀缺制造点击欲</td><td>平铺直叙报卖点</td><td>句式库：以为结果体自带反差</td></tr>
+            <tr><td class="strong">场景融入度</td><td>能想象使用画面（时间/地点/做法具体）</td><td>只讲参数不讲画面</td><td>写"发生了什么"</td></tr>
+            <tr><td class="strong">情绪共鸣度</td><td>说出用户没说出口的心声</td><td>自说自话夸产品</td><td>身份代入开场+口语化收尾</td></tr>
+            <tr><td class="strong">需求满足度</td><td>给出当下就能行动的解决方案</td><td>只造情绪不给动作指引</td><td>结尾必须是具体动作</td></tr>
+            <tr><td class="strong">自然呈现度</td><td>不像硬广（否则算法降权）</td><td>说明书腔、营销词堆叠</td><td>"少写产品有什么"</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:8px;">三感=好奇感（受众精准+兴趣激发）、认同感（场景融入+情绪共鸣）、心动感（需求满足+自然呈现）。复检仍不达标则如实报告评分与证据，由用户决定是否照发。</p>
+      </div>
+    </details>
+
+    <details class="grp" open>
+      <summary>第10节 · 去AI味规范<span class="cnt">v3.7 新增</span></summary>
+      <div class="grp-body">
+        <h3 class="sub">10.1 四类症状禁令</h3>
+        <div class="tw"><table>
+          <thead><tr><th>#</th><th>症状</th><th>禁例</th><th>规避写法</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>金句对仗式收尾</td><td>"一小时的饱腹，七天的底气"、升华腔总结</td><td>收尾落回具体动作或下一顿安排</td></tr>
+            <tr><td>2</td><td>结构过于工整对称</td><td>固定模板、周一周三周五式排比</td><td>段落长短错落，卖点自然段串联</td></tr>
+            <tr><td>3</td><td>用词书面化</td><td>"最微妙的是""重新认识了这笔钱"</td><td>按10.4替换表处理</td></tr>
+            <tr><td>4</td><td>表情语气机械化</td><td>emoji位置每篇雷同、同款组合复用</td><td>按10.5密度规则</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="sub">10.2-10.5 关键约束</h3>
+        <ul class="plain">
+          <li><b>硬规则：</b>正文禁 1./2./3.、①②③、"一、二"等编号罗列卖点，一律时间线串联（那天早上/下班路上）或口语串联（还有/对了）；沂蒙山语气短句分行不带编号可豁免；标签行/标题/置顶评论不受限</li>
+          <li><b>段落节奏：</b>短段1-2句 ×2-3段（开场/切换）、中段3-4句 ×3-4段（卖点主体）、长段≥4句 ≤1段（只放反转处）；每段首句禁全是总结句</li>
+          <li><b>书面词替换：</b>然而→可/不过；首先其次最后→时间线或口语串联（禁换数字）；总而言之→删掉直接收尾；值得一提的是→删掉或"对了"；最微妙的是→说实话/有意思的是；"重新认识了X"→具体事实陈述</li>
+          <li><b>emoji密度：</b>每段最多1个、同篇同emoji不重复、禁连堆、位置逐篇错开</li>
+        </ul>
+        <h3 class="sub">10.8 卖点串联正反示范</h3>
+        <div class="quote"><b>反例（禁）：</b>这个轮切中段有三个优点：1. 高蛋白… 2. 香煎十分钟… 3. 一袋分两顿…<br>
+        <b>正例：</b>上周四下班到家八点多，还是煎了两块，十来分钟出锅。吃完挺顶饱但没负担，一袋分两顿刚好，算下来一顿不到外卖一半的钱。<br>
+        要点：卖点一个不少全嵌进"发生了什么"；无编号、无排比、无总结句收尾。</div>
+        <p class="note" style="margin-top:8px;">明确不采纳并留痕："首先其次换数字"（撞硬规则）、"正文≥600字"（维持300-350）、"#AI辅助创作标签"（与人设冲突）。适用A/B/C全部新生成正文，已发布笔记不回溯改写。</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= TAB 4 标题历史 ================= -->
+  <section class="tab" id="tab-history">
+    <div class="filters">
+      <div class="seg" id="seg-live">
+        <button class="on" data-mode="live">去重窗口内</button>
+        <button data-mode="all">全部记录</button>
+      </div>
+      <select id="sel-ref">
+        <option value="">全部来源</option>
+        <option value="原创">原创</option>
+        <option value="同行仿写">同行仿写</option>
+        <option value="跨行业仿写">跨行业仿写</option>
+        <option value="__none">未标注（旧记录）</option>
+      </select>
+      <select id="sel-formula"><option value="">全部公式</option></select>
+      <input type="search" id="q" placeholder="搜索标题 / 产品…">
+      <span class="count" id="h-count"></span>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">公式分布（当前筛选范围内）</h2>
+      <div class="bars" id="formula-bars"></div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>标题</th><th>产品</th><th>公式 / 句式</th><th>封面类型</th><th>来源</th><th>创建日</th><th>状态</th><th class="num">阅读率</th><th class="num">单篇进店</th><th class="num">单篇加购</th><th>备注</th>
+        </tr></thead>
+        <tbody id="h-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2 class="sec">去重规则（7天TTL）与相似度口径</h2>
+      <ul class="plain">
+        <li>完全相同 → 禁止，必须换句式；仅价格数字不同（90%）→ 禁止；仅开头词不同句式相同（80%）→ 禁止；句式相同仅关键词替换（70%）→ 警告建议换句式</li>
+        <li>生成前读取 title_history.json 比对，生成后写入并标过期日期（+7天）；过期记录不参与去重</li>
+        <li>Channel C 补充：与参考笔记原文连续重合≤7字，生成标题与参考标题相似度≤70%（借结构不抄文字）</li>
+        <li>reference 字段：原创 / 同行仿写 / 跨行业仿写（Channel C 必填），月度复盘按来源分组统计胜率</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5 效果闭环 ================= -->
+  <section class="tab" id="tab-loop">
+    <div class="loop-grid">
+
+      <div class="card">
+        <h2 class="sec">单条回填（两段式）</h2>
+        <ol class="loop">
+          <li><b>第一段 · 48-72小时快速回填</b><br><small>reads / store_visits / add_to_cart，用于爆款快速判定</small></li>
+          <li><b>第二段 · 7天内完整回填</b><br><small>曝光/点击/阅读/点赞/收藏/评论/进店/加购/搜索排名/一句话结论</small></li>
+          <li><b>核心口径</b><br><small>阅读率=阅读÷曝光（封面点击率）；单篇进店、单篇加购为核心转化代理指标</small></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="sec">月度复盘（8项）</h2>
+        <ol class="loop">
+          <li>公式胜率：高于账号均值的笔记占比</li>
+          <li>句式胜率：更新 rules-registry 第7节权重</li>
+          <li>钩子词胜率：更新第8节词库</li>
+          <li>封面胜率：按4种封面公式比较点击率</li>
+          <li>搜索词对照：目标S/A级词曝光/订单环比</li>
+          <li>下月选题优先级 = 高胜率句式 × 高转化钩子词 × 高胜率封面 × 上升搜索词</li>
+          <li>结论写入月度复盘.md</li>
+          <li><b>来源胜率：</b>按 reference 分组（原创/同行仿写/跨行业仿写）统计单篇进店与阅读率</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="sec">轻量周检</h2>
+        <ul class="plain">
+          <li>统计近7天新发布笔记的阅读率与单篇进店</li>
+          <li>阅读率 ≥8.5%（P75）合格；低于6.7%（P50）进观察名单，连续两周低于则更换封面公式</li>
+          <li>单篇进店连续两周低于基准5.29 → 暂停放量，先排查句式/钩子词/封面三项</li>
+          <li>考核口径以单篇进店、单篇加购为主，总曝光与总进店仅作参考</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="sec">爆款放大（48-72小时判定）</h2>
+        <ul class="plain">
+          <li>判定：单篇进店 ≥10 或 单篇加购 ≥4 → 爆款候选</li>
+          <li>同角度追发：同句式+钩子词组合再生成1-2条（换人群/场景，过去重）</li>
+          <li>评论区：置顶购买引导，集中回复异议</li>
+          <li>选题提权：该组合本周优先，不等月度复盘</li>
+          <li>付费放大（可选）：聚光/薯条小额测试</li>
+          <li>结果写入 performance.note；阈值执行两个月后回校</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h2 class="sec">评论区转化SOP</h2>
+      <div class="quote"><b>置顶评论模板（发布后立即发）：</b>{规格}{价格}，顺丰包邮，48小时内发货，坏单包赔。有问题直接评论区问我。<br>
+      示例：两斤¥79，顺丰包邮，48小时内发货，坏单包赔。有问题直接评论区问我。</div>
+      <h3 class="sub">异议回复库（24小时内回复）</h3>
+      <div class="tw"><table>
+        <thead><tr><th>异议类型</th><th>回复要点</th></tr></thead>
+        <tbody>
+          <tr><td>腥不腥 / 新鲜吗</td><td>事实回答：活虾速冻 / 解冻不缩水，引导看实拍与老客反馈</td></tr>
+          <tr><td>怎么发 / 多久到</td><td>顺丰包邮，48小时内发货，坏单包赔</td></tr>
+          <tr><td>孕妇 / 宝宝能吃吗</td><td>能吃，但要全熟再吃；配料表干净只有虾，介意可看检测报告</td></tr>
+          <tr><td>怎么吃 / 怎么做</td><td>给一个具体做法（白灼/蒸蛋/空气炸锅），引导收藏</td></tr>
+          <tr><td>贵不贵</td><td>换算单价 + 对比痛点（如一顿外卖钱吃一周蛋白）</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:9px;">只事实回答不用功效词极值词；评论区禁止加微信、私信我、关注抽奖等诱导话术；差评先认+给方案不在评论区争辩；每周收集高频问题补充回复库并喂给 Channel A Step 3 做选题。</p>
+    </div>
+  </section>
+
+  <footer>
+    工作流看板 v3.7 · 数据源：content-generator/data/title_history.json（schema v4）· 流程定义见 workflow-v3.md · 规则登记见 rules-registry.md
+  </footer>
+
+</div>
+
+<script>
+const DATA = {
+  meta: { version: "v3.7", date: "2026-08-24", ttl_days: 7 },
+  principles: [
+    ["单一事实来源","所有禁宣规则、术语、语气只登记在 rules-registry.md，口头规则落文档才生效"],
+    ["确认前置","产品形态、规格在任何生成动作之前确认，不猜测"],
+    ["三通道","完整流程 A / 快速通道 B / 仿写改写通道 C 并存，按需选择"],
+    ["强制输出","标题+正文+10标签+配图建议+合规报告+自查表，缺一不可"],
+    ["封面优先","每条笔记选定封面公式类型记录供胜率统计，不再单独设计封面"],
+    ["闭环记录","标题+公式+句式+封面类型+来源写入 title_history.json（7天去重），效果数据回填"],
+    ["胜率驱动","句式与钩子词分配跟随最新胜率统计，不做均匀分布"],
+    ["输出偏好","纯文案交付，标题/正文/标签合并一个复制块，置顶评论另附"],
+    ["爆款放大","48-72小时快速判定+放大动作清单，系统既纠错也放大"],
+    ["评论区转化","置顶评论+异议回复库+24小时回复，第二转化场"],
+    ["去AI味","正文规避四类AI味症状，卖点禁编号罗列一律自然段串联，交付前四检全过"]
+  ],
+  history: [
+    {"t":"同样是69块，点外卖和囤虾仁差太远了","p":"无保水剂虾仁","f":"对比反差型","sp":"","c":"产品+价格型","ref":"同行仿写","refSrc":"用户提供的无保水剂虾仁购买力参考笔记","d":"2026-08-24","exp":"2026-08-31","perf":null},
+    {"t":"被我妈说败家，可这盐田虾是真甜🦐","p":"盐田虾","f":"冲突反差型","sp":"","c":"产品+文案型","ref":"同行仿写","refSrc":"用户提供的盐田虾参考笔记","d":"2026-08-24","exp":"2026-08-31","perf":null},
+    {"t":"卖虾仁的实话：69块真够吃一周🦐","p":"冷冻虾仁","f":"悬念反常识型","sp":"","c":"产品+价格型","ref":"原创","refSrc":"","d":"2026-08-23","exp":"2026-08-30","perf":null},
+    {"t":"别低估69块，虾仁够炫一周🦐","p":"冷冻虾仁","f":"悬念反常识型","sp":"","c":"产品+价格型","ref":"原创","refSrc":"","d":"2026-08-23","exp":"2026-08-30","perf":null},
+    {"t":"真的低估了300块的购买力","p":"智利轮切三文鱼（冷冻）","f":"悬念反常识型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-14","exp":"2026-08-21","perf":null},
+    {"t":"和老爸商量后，推出减脂一人食小包装🍤","p":"多产品（历史导入）","f":"亲情故事型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-12","exp":"2026-08-19","perf":{"ctr":7.44,"sv":4,"atc":4}},
+    {"t":"孕妈妈可以放心吃的北极甜虾🦐","p":"多产品（历史导入）","f":"人群痛点型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-12","exp":"2026-08-19","perf":{"ctr":19.23,"sv":2,"atc":3}},
+    {"t":"跟老爸商量后，决定推出独居小包装三文鱼","p":"多产品（历史导入）","f":"亲情故事型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-11","exp":"2026-08-18","perf":{"ctr":7.95,"sv":3,"atc":6}},
+    {"t":"爱吃飞鱼籽寿司的宝宝，有口福了","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-11","exp":"2026-08-18","perf":{"ctr":22.11,"sv":3,"atc":0}},
+    {"t":"其实，300 块能吃一个月的三文鱼😎","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-11","exp":"2026-08-18","perf":{"ctr":10.91,"sv":4,"atc":0}},
+    {"t":"因为我一个人，带动了全办公室集体囤大虾🦐","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-11","exp":"2026-08-18","perf":{"ctr":7.32,"sv":3,"atc":0}},
+    {"t":"现在年轻人，严重低估了 60 块的购买力了","p":"多产品（历史导入）","f":"悬念反常识型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-11","exp":"2026-08-18","perf":{"ctr":8.31,"sv":3,"atc":9}},
+    {"t":"这也太省钱了吧😂几十块承包半个月控体餐！","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-11","exp":"2026-08-18","perf":{"ctr":11.86,"sv":2,"atc":0}},
+    {"t":"请全国孕麻麻放心囤，没打一点药","p":"多产品（历史导入）","f":"人群痛点型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-10","exp":"2026-08-17","perf":{"ctr":3.44,"sv":3,"atc":2}},
+    {"t":"我妈误以为很贵的整条三文鱼✨","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-10","exp":"2026-08-17","perf":{"ctr":6.48,"sv":2,"atc":2}},
+    {"t":"现在的年轻人对 100 块💰的购买力真的无感","p":"多产品（历史导入）","f":"悬念反常识型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-10","exp":"2026-08-17","perf":{"ctr":5.56,"sv":2,"atc":0}},
+    {"t":"和粉丝商讨后，决定上架控体一人食小包装✨","p":"多产品（历史导入）","f":"亲情故事型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-10","exp":"2026-08-17","perf":{"ctr":8.16,"sv":4,"atc":2}},
+    {"t":"善良使我定价300/条，但凡不好吃回来真实我","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-10","exp":"2026-08-17","perf":{"ctr":9.41,"sv":4,"atc":0}},
+    {"t":"请所有孕妈宝妈安心闭眼入，没打一点药✨","p":"多产品（历史导入）","f":"人群痛点型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-07","exp":"2026-08-14","perf":{"ctr":4.15,"sv":3,"atc":0}},
+    {"t":"以为没多少，结果几十块够我吃一整周了😂","p":"多产品（历史导入）","f":"悬念反常识型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-07","exp":"2026-08-14","perf":{"ctr":4.96,"sv":4,"atc":5}},
+    {"t":"懒人真的可以常备这款三文鱼🐟","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-07","exp":"2026-08-14","perf":{"ctr":9.77,"sv":9,"atc":9}},
+    {"t":"谁能想到，300多把冰箱囤满了三文鱼 🐟","p":"多产品（历史导入）","f":"用户分享型","sp":"","c":"","ref":"","refSrc":"","d":"2026-08-07","exp":"2026-08-14","perf":{"ctr":10.82,"sv":5,"atc":1}},
+    {"t":"以为健身虾仁餐难吃，结果一周吃了5顿","p":"虾仁（冷冻，青岛/日照）","f":"人群痛点型","sp":"以为结果体","c":"减脂餐型","ref":"","refSrc":"","d":"2026-08-14","exp":"2026-08-21","perf":null},
+    {"t":"虾仁蒸蛋给饭渣娃，跟老妈商量后定了","p":"虾仁（冷冻，青岛/日照）","f":"亲情故事型","sp":"商量推出体","c":"分装收纳型","ref":"","refSrc":"","d":"2026-08-14","exp":"2026-08-21","perf":null},
+    {"t":"空气炸锅虾仁，下班10分钟就上桌","p":"虾仁（冷冻，青岛/日照）","f":"时间打卡型","sp":"时间打卡体（库外）","c":"冰箱美学型","ref":"","refSrc":"","d":"2026-08-14","exp":"2026-08-21","perf":null},
+    {"t":"孕妈妈可以放心吃的盐田虾","p":"盐田虾（冷冻整虾，有机盐田养殖）","f":"亲情故事型","sp":"信任承诺体（库外）","c":"产品+价格型","ref":"","refSrc":"","d":"2026-08-15","exp":"2026-08-22","perf":null},
+    {"t":"善良使我三文鱼定价338/条，不好吃喷我","p":"三文鱼（冷冻整条）","f":"价格冲击型","sp":"坦诚挑战体（库外）","c":"产品+价格型","ref":"","refSrc":"","d":"2026-08-15","exp":"2026-08-22","perf":null},
+    {"t":"以为整条三文鱼要五六百，结果才300多","p":"三文鱼（冷冻整条）","f":"价格冲击型","sp":"以为结果体","c":"产品+价格型","ref":"","refSrc":"","d":"2026-08-15","exp":"2026-08-22","perf":null},
+    {"t":"三文鱼排，健身党会一直吃下去的蛋白","p":"智利轮切三文鱼（冷冻三文鱼排）","f":"人群痛点型","sp":"忠诚回购体（库外）","c":"减脂餐型","ref":"","refSrc":"","d":"2026-08-15","exp":"2026-08-22","perf":null},
+    {"t":"客户不多，但每月稳定回购的盐田虾","p":"盐田虾（冷冻整虾，有机盐田养殖）","f":"爆单反馈型（反向坦诚变体）","sp":"坦诚反向体（库外）","c":"产品+价格型","ref":"","refSrc":"","d":"2026-08-22","exp":"2026-08-29","perf":null},
+    {"t":"给宝宝吃的虾都是在哪买的啊","p":"盐田虾（冷冻整虾，有机盐田养殖）","f":"人群痛点型","sp":"疑问互动体","c":"减脂餐型（辅食摆盘变体）","ref":"","refSrc":"","d":"2026-08-22","exp":"2026-08-29","perf":null},
+    {"t":"身材管理期吃的虾仁都是在哪里买的啊？","p":"虾仁（冷冻，独立小包装）","f":"人群痛点型","sp":"疑问互动体（7天内二次使用，已标注风险）","c":"减脂餐型","ref":"","refSrc":"","d":"2026-08-22","exp":"2026-08-29","perf":null},
+    {"t":"我家盐田虾客户虽然不多，但客户每月都回购","p":"盐田虾（冷冻整虾，有机+无抗双认证）","f":"爆单反馈型（反向坦诚变体）","sp":"坦诚反向体（相似度≥80%，用户坚持原题）","c":"产品+价格型（资质背书变体）","ref":"","refSrc":"","d":"2026-08-22","exp":"2026-08-29","perf":null}
+  ]
+};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('on');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- principles ---------- */
+(function(){
+  const wrap=document.getElementById('prins');
+  DATA.principles.forEach(p=>{
+    const el=document.createElement('div');
+    el.className='p-item'+(p[0]==='去AI味'?' hl':'');
+    el.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';
+    wrap.appendChild(el);
+  });
+})();
+
+/* ---------- history ---------- */
+const TODAY='2026-08-24';
+let mode='live';
+function isLive(r){return r.exp>=TODAY;}
+function refChip(r){
+  if(r.ref==='同行仿写')return '<span class="chip ref-b">同行仿写</span>';
+  if(r.ref==='跨行业仿写')return '<span class="chip ref-b">跨行业仿写</span>';
+  if(r.ref==='原创')return '<span class="chip ref-a">原创</span>';
+  return '<span class="chip ref-n">未标注</span>';
+}
+function rowHtml(r){
+  const p=r.perf;
+  return '<tr>'+
+    '<td class="ell" title="'+r.t+'">'+r.t+'</td>'+
+    '<td class="ell" title="'+r.p+'">'+r.p+'</td>'+
+    '<td>'+r.f+(r.sp?'<br><small style="color:#8b94a0">'+r.sp+'</small>':'')+'</td>'+
+    '<td>'+(r.c||'—')+'</td>'+
+    '<td>'+refChip(r)+(r.refSrc?'<br><small style="color:#8b94a0" title="'+r.refSrc+'">'+(r.refSrc.length>10?r.refSrc.slice(0,10)+'…':r.refSrc)+'</small>':'')+'</td>'+
+    '<td style="white-space:nowrap;">'+r.d+'</td>'+
+    '<td>'+(isLive(r)?'<span class="chip live">有效</span>':'<span class="chip dead">过期</span>')+'</td>'+
+    '<td class="num">'+(p?p.ctr.toFixed(2)+'%':'—')+'</td>'+
+    '<td class="num">'+(p?p.sv:'—')+'</td>'+
+    '<td class="num">'+(p?p.atc:'—')+'</td>'+
+    '<td class="ell" title="'+r.refSrc+'">'+(r.sp.indexOf('风险')>-1||r.sp.indexOf('80%')>-1?'<span class="chip best">同质化标注</span>':'—')+'</td>'+
+  '</tr>';
+}
+function getFormulaOptions(){
+  const set=[...new Set(DATA.history.map(r=>r.f).filter(Boolean))];
+  const sel=document.getElementById('sel-formula');
+  set.forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;sel.appendChild(o);});
+}
+function renderBars(list){
+  const cnt={};
+  list.forEach(r=>{if(r.f)cnt[r.f]=(cnt[r.f]||0)+1;});
+  const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...arr.map(x=>x[1]));
+  document.getElementById('formula-bars').innerHTML=arr.map(([k,v])=>
+    '<div class="bar"><span class="lbl" title="'+k+'">'+k+'</span><div class="track"><div class="fill" style="width:'+(v/max*100)+'%"></div></div><span class="n">'+v+'</span></div>'
+  ).join('')||'<span class="note">无数据</span>';
+}
+function renderHistory(){
+  const ref=document.getElementById('sel-ref').value;
+  const f=document.getElementById('sel-formula').value;
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  let list=DATA.history.filter(r=>mode==='all'?true:isLive(r));
+  if(ref==='__none')list=list.filter(r=>!r.ref);
+  else if(ref)list=list.filter(r=>r.ref===ref);
+  if(f)list=list.filter(r=>r.f===f);
+  if(q)list=list.filter(r=>(r.t+r.p).toLowerCase().includes(q));
+  list.sort((a,b)=>b.d.localeCompare(a.d));
+  document.getElementById('h-body').innerHTML=list.map(rowHtml).join('');
+  document.getElementById('h-count').textContent='共 '+list.length+' 条';
+  renderBars(list);
+}
+document.querySelectorAll('#seg-live button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#seg-live button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');mode=b.dataset.mode;renderHistory();
+  });
+});
+['sel-ref','sel-formula'].forEach(id=>document.getElementById(id).addEventListener('change',renderHistory));
+document.getElementById('q').addEventListener('input',renderHistory);
+
+/* ---------- kpi ---------- */
+(function(){
+  const live=DATA.history.filter(isLive).length;
+  const filled=DATA.history.filter(r=>r.perf);
+  const avgCtr=filled.length?(filled.reduce((s,r)=>s+r.perf.ctr,0)/filled.length):0;
+  document.getElementById('kpi-live').textContent=live;
+  document.getElementById('kpi-filled').textContent=filled.length;
+  document.getElementById('kpi-ctr').textContent=avgCtr.toFixed(1)+'%';
+})();
+
+getFormulaOptions();
+renderHistory();
+</script>
+</body>
+</html>

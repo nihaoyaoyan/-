@@ -1,0 +1,603 @@
+{
+  "title": "小红书笔记效果复盘看板",
+  "subtitle": "笔记规模、内容效率、创作者、句式与钩子词表现监测（2025-11 至 2026-08）",
+  "timezone": "Asia/Shanghai",
+  "generatedAt": "2026-08-14T09:37:26.097626+00:00",
+  "freshness": {
+    "latestDataDate": "2026-08（未满月）",
+    "latestCapturedAt": "2026-08-14",
+    "source": "小红书笔记数据导出（data/*.csv）"
+  },
+  "availableDates": [
+    "2025-11-01",
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01"
+  ],
+  "defaultRange": "ALL",
+  "kpis": [
+    {
+      "id": "kpi-notes",
+      "label": "笔记总数",
+      "value": "849",
+      "delta": "2026-08 新增 37 篇·未满月",
+      "detail": "2025-11 至 2026-08 · 5 个账号"
+    },
+    {
+      "id": "kpi-impressions",
+      "label": "总曝光",
+      "value": "496,437",
+      "delta": "2026-07 环比 -22.8%",
+      "detail": "2026-07 84,569 vs 2026-06 109,509"
+    },
+    {
+      "id": "kpi-read-rate",
+      "label": "整体阅读率",
+      "value": "7.19%",
+      "delta": "2026-07 6.53% vs 2026-06 6.40%",
+      "detail": "曝光加权平均 = 总阅读 ÷ 总曝光"
+    },
+    {
+      "id": "kpi-visits",
+      "label": "总进店",
+      "value": "4,494",
+      "delta": "2026-07 环比 -20.4%",
+      "detail": "2026-07 600 vs 2026-06 754"
+    },
+    {
+      "id": "kpi-visits-per-note",
+      "label": "单篇进店",
+      "value": "5.29",
+      "delta": "峰值 2026-01 13.05",
+      "detail": "总进店 ÷ 总笔记数"
+    },
+    {
+      "id": "kpi-carts",
+      "label": "总加购",
+      "value": "1,963",
+      "delta": "2026-07 环比 -27.8%",
+      "detail": "2026-07 325 vs 2026-06 450"
+    }
+  ],
+  "datasets": {
+    "monthly": [
+      {
+        "date": "2025-11-01",
+        "month": "2025-11",
+        "notes": 49,
+        "impressions": 22139,
+        "read_rate": 9.02,
+        "visits": 354,
+        "visits_per_note": 7.22,
+        "carts": 91
+      },
+      {
+        "date": "2025-12-01",
+        "month": "2025-12",
+        "notes": 45,
+        "impressions": 23263,
+        "read_rate": 9.69,
+        "visits": 488,
+        "visits_per_note": 10.84,
+        "carts": 105
+      },
+      {
+        "date": "2026-01-01",
+        "month": "2026-01",
+        "notes": 22,
+        "impressions": 12807,
+        "read_rate": 9.48,
+        "visits": 287,
+        "visits_per_note": 13.05,
+        "carts": 72
+      },
+      {
+        "date": "2026-02-01",
+        "month": "2026-02",
+        "notes": 45,
+        "impressions": 22695,
+        "read_rate": 8.23,
+        "visits": 346,
+        "visits_per_note": 7.69,
+        "carts": 82
+      },
+      {
+        "date": "2026-03-01",
+        "month": "2026-03",
+        "notes": 97,
+        "impressions": 52955,
+        "read_rate": 7.69,
+        "visits": 438,
+        "visits_per_note": 4.52,
+        "carts": 210
+      },
+      {
+        "date": "2026-04-01",
+        "month": "2026-04",
+        "notes": 63,
+        "impressions": 36870,
+        "read_rate": 6.56,
+        "visits": 318,
+        "visits_per_note": 5.05,
+        "carts": 123
+      },
+      {
+        "date": "2026-05-01",
+        "month": "2026-05",
+        "notes": 182,
+        "impressions": 112941,
+        "read_rate": 7.07,
+        "visits": 772,
+        "visits_per_note": 4.24,
+        "carts": 421
+      },
+      {
+        "date": "2026-06-01",
+        "month": "2026-06",
+        "notes": 170,
+        "impressions": 109509,
+        "read_rate": 6.4,
+        "visits": 754,
+        "visits_per_note": 4.44,
+        "carts": 450
+      },
+      {
+        "date": "2026-07-01",
+        "month": "2026-07",
+        "notes": 139,
+        "impressions": 84569,
+        "read_rate": 6.53,
+        "visits": 600,
+        "visits_per_note": 4.32,
+        "carts": 325
+      },
+      {
+        "date": "2026-08-01",
+        "month": "2026-08",
+        "notes": 37,
+        "impressions": 18689,
+        "read_rate": 7.37,
+        "visits": 137,
+        "visits_per_note": 3.7,
+        "carts": 84
+      }
+    ],
+    "creators": [
+      {
+        "creator": "小宅减脂餐",
+        "notes": 9,
+        "read_rate": 10.68,
+        "visits": 81,
+        "visits_per_note": 9.0,
+        "carts_per_note": 0.44
+      },
+      {
+        "creator": "婉婉上班吃什么",
+        "notes": 83,
+        "read_rate": 8.55,
+        "visits": 657,
+        "visits_per_note": 7.92,
+        "carts_per_note": 2.54
+      },
+      {
+        "creator": "鲜水湾",
+        "notes": 249,
+        "read_rate": 8.22,
+        "visits": 1783,
+        "visits_per_note": 7.16,
+        "carts_per_note": 2.4
+      },
+      {
+        "creator": "菲菲上班吃什么",
+        "notes": 263,
+        "read_rate": 6.38,
+        "visits": 1108,
+        "visits_per_note": 4.21,
+        "carts_per_note": 2.06
+      },
+      {
+        "creator": "鲜水湾甄选",
+        "notes": 245,
+        "read_rate": 6.55,
+        "visits": 865,
+        "visits_per_note": 3.53,
+        "carts_per_note": 2.48
+      }
+    ],
+    "hooks": [
+      {
+        "hook": "整条",
+        "notes": 16,
+        "read_rate": 8.15,
+        "visits_per_note": 10.88,
+        "carts_per_note": 3.38
+      },
+      {
+        "hook": "三文鱼",
+        "notes": 42,
+        "read_rate": 9.28,
+        "visits_per_note": 8.05,
+        "carts_per_note": 2.74
+      },
+      {
+        "hook": "健身",
+        "notes": 14,
+        "read_rate": 7.07,
+        "visits_per_note": 7.86,
+        "carts_per_note": 2.36
+      },
+      {
+        "hook": "斤",
+        "notes": 29,
+        "read_rate": 8.36,
+        "visits_per_note": 6.83,
+        "carts_per_note": 2.62
+      },
+      {
+        "hook": "爸妈",
+        "notes": 20,
+        "read_rate": 7.01,
+        "visits_per_note": 6.55,
+        "carts_per_note": 2.55
+      },
+      {
+        "hook": "商量",
+        "notes": 39,
+        "read_rate": 7.15,
+        "visits_per_note": 6.49,
+        "carts_per_note": 3.23
+      },
+      {
+        "hook": "老爸",
+        "notes": 33,
+        "read_rate": 6.89,
+        "visits_per_note": 5.67,
+        "carts_per_note": 3.06
+      },
+      {
+        "hook": "决定",
+        "notes": 12,
+        "read_rate": 6.98,
+        "visits_per_note": 5.42,
+        "carts_per_note": 3.42
+      },
+      {
+        "hook": "块",
+        "notes": 128,
+        "read_rate": 6.69,
+        "visits_per_note": 5.26,
+        "carts_per_note": 2.65
+      },
+      {
+        "hook": "办公室",
+        "notes": 22,
+        "read_rate": 7.31,
+        "visits_per_note": 4.86,
+        "carts_per_note": 2.23
+      },
+      {
+        "hook": "元",
+        "notes": 24,
+        "read_rate": 6.16,
+        "visits_per_note": 4.71,
+        "carts_per_note": 3.25
+      },
+      {
+        "hook": "囤",
+        "notes": 44,
+        "read_rate": 6.59,
+        "visits_per_note": 4.39,
+        "carts_per_note": 2.7
+      },
+      {
+        "hook": "一人食",
+        "notes": 35,
+        "read_rate": 6.7,
+        "visits_per_note": 4.37,
+        "carts_per_note": 2.63
+      },
+      {
+        "hook": "带饭",
+        "notes": 50,
+        "read_rate": 7.94,
+        "visits_per_note": 4.3,
+        "carts_per_note": 2.08
+      },
+      {
+        "hook": "虾仁",
+        "notes": 194,
+        "read_rate": 6.32,
+        "visits_per_note": 4.24,
+        "carts_per_note": 2.12
+      },
+      {
+        "hook": "控体",
+        "notes": 44,
+        "read_rate": 7.06,
+        "visits_per_note": 4.2,
+        "carts_per_note": 2.0
+      },
+      {
+        "hook": "减脂",
+        "notes": 209,
+        "read_rate": 6.68,
+        "visits_per_note": 4.12,
+        "carts_per_note": 2.41
+      },
+      {
+        "hook": "独居",
+        "notes": 46,
+        "read_rate": 6.15,
+        "visits_per_note": 3.85,
+        "carts_per_note": 2.2
+      },
+      {
+        "hook": "推出",
+        "notes": 32,
+        "read_rate": 6.02,
+        "visits_per_note": 3.75,
+        "carts_per_note": 2.97
+      },
+      {
+        "hook": "自由",
+        "notes": 11,
+        "read_rate": 5.77,
+        "visits_per_note": 3.55,
+        "carts_per_note": 3.36
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "以为结果体",
+        "notes": 19,
+        "read_rate": 7.18,
+        "visits_per_note": 7.37,
+        "carts_per_note": 4.26
+      },
+      {
+        "pattern": "购买力反差体",
+        "notes": 48,
+        "read_rate": 6.42,
+        "visits_per_note": 6.48,
+        "carts_per_note": 2.56
+      },
+      {
+        "pattern": "疑问互动体",
+        "notes": 26,
+        "read_rate": 9.29,
+        "visits_per_note": 6.31,
+        "carts_per_note": 1.65
+      },
+      {
+        "pattern": "商量推出体",
+        "notes": 43,
+        "read_rate": 7.01,
+        "visits_per_note": 6.14,
+        "carts_per_note": 3.26
+      },
+      {
+        "pattern": "其他",
+        "notes": 713,
+        "read_rate": 7.18,
+        "visits_per_note": 5.07,
+        "carts_per_note": 2.21
+      }
+    ],
+    "topNotes": [
+      {
+        "title": "和老爸商量好了，49.9一箱先给你们都尝尝",
+        "creator": "婉婉上班吃什么",
+        "type": "视频笔记",
+        "impressions": 750,
+        "read_rate": 32.13,
+        "read_rate_label": "32.13%",
+        "visits": 61,
+        "carts": 4
+      },
+      {
+        "title": "建议12月份狠狠吃生蚝",
+        "creator": "婉婉上班吃什么",
+        "type": "视频笔记",
+        "impressions": 814,
+        "read_rate": 39.8,
+        "read_rate_label": "39.80%",
+        "visits": 59,
+        "carts": 2
+      },
+      {
+        "title": "听教练的！健身爬坡的姐妹都去吃高蛋白",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 935,
+        "read_rate": 13.05,
+        "read_rate_label": "13.05%",
+        "visits": 48,
+        "carts": 1
+      },
+      {
+        "title": "这一口含金量谁懂🥹🥹🥹",
+        "creator": "婉婉上班吃什么",
+        "type": "视频笔记",
+        "impressions": 939,
+        "read_rate": 25.03,
+        "read_rate_label": "25.03%",
+        "visits": 38,
+        "carts": 1
+      },
+      {
+        "title": "现在的年轻人真的对40多的购买力没概念了…",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 980,
+        "read_rate": 10.0,
+        "read_rate_label": "10.00%",
+        "visits": 37,
+        "carts": 1
+      },
+      {
+        "title": "第一次对爬坡后吃快碳起了敬意……",
+        "creator": "菲菲上班吃什么",
+        "type": "图文笔记",
+        "impressions": 658,
+        "read_rate": 13.22,
+        "read_rate_label": "13.22%",
+        "visits": 35,
+        "carts": 1
+      },
+      {
+        "title": "过年就靠这个来油焖大虾惊呀小朋友啦～",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 982,
+        "read_rate": 9.78,
+        "read_rate_label": "9.78%",
+        "visits": 33,
+        "carts": 1
+      },
+      {
+        "title": "一个很变态，但可以瘦的方法",
+        "creator": "鲜水湾",
+        "type": "视频笔记",
+        "impressions": 333,
+        "read_rate": 41.14,
+        "read_rate_label": "41.14%",
+        "visits": 29,
+        "carts": 1
+      },
+      {
+        "title": "我宣布三文鱼熟的比生的好吃！",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 830,
+        "read_rate": 9.16,
+        "read_rate_label": "9.16%",
+        "visits": 28,
+        "carts": 0
+      },
+      {
+        "title": "我的食欲稳定两件套：",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 882,
+        "read_rate": 10.66,
+        "read_rate_label": "10.66%",
+        "visits": 25,
+        "carts": 0
+      },
+      {
+        "title": "破案了！！！怪不得身材瘦的女生都喜欢吃虾",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 495,
+        "read_rate": 14.34,
+        "read_rate_label": "14.34%",
+        "visits": 24,
+        "carts": 4
+      },
+      {
+        "title": "整条三文鱼，送礼首选！",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 993,
+        "read_rate": 9.06,
+        "read_rate_label": "9.06%",
+        "visits": 22,
+        "carts": 8
+      },
+      {
+        "title": "区区69元，承包了我一周减脂的快乐！！！",
+        "creator": "菲菲上班吃什么",
+        "type": "图文笔记",
+        "impressions": 953,
+        "read_rate": 6.4,
+        "read_rate_label": "6.40%",
+        "visits": 20,
+        "carts": 7
+      },
+      {
+        "title": "过年了🧨买了整条三文鱼回家",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 623,
+        "read_rate": 7.54,
+        "read_rate_label": "7.54%",
+        "visits": 20,
+        "carts": 5
+      },
+      {
+        "title": "区区200多，承包了我整个月的减脂餐",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 641,
+        "read_rate": 8.11,
+        "read_rate_label": "8.11%",
+        "visits": 19,
+        "carts": 4
+      },
+      {
+        "title": "我妈说：你就41r一直卖，总会出单的",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 394,
+        "read_rate": 9.9,
+        "read_rate_label": "9.90%",
+        "visits": 19,
+        "carts": 5
+      },
+      {
+        "title": "谁懂？独居人的冰箱终于有标准答案了 ！！！",
+        "creator": "鲜水湾甄选",
+        "type": "图文笔记",
+        "impressions": 981,
+        "read_rate": 6.42,
+        "read_rate_label": "6.42%",
+        "visits": 18,
+        "carts": 5
+      },
+      {
+        "title": "凭一己之力带动办公室天天吃虾仁🍤",
+        "creator": "菲菲上班吃什么",
+        "type": "图文笔记",
+        "impressions": 871,
+        "read_rate": 12.06,
+        "read_rate_label": "12.06%",
+        "visits": 18,
+        "carts": 2
+      },
+      {
+        "title": "我爸说：五斤就卖49.9，总比倒闭了强",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 809,
+        "read_rate": 6.06,
+        "read_rate_label": "6.06%",
+        "visits": 18,
+        "carts": 6
+      },
+      {
+        "title": "答应我！爱吃生蚝的都去冲！",
+        "creator": "鲜水湾",
+        "type": "图文笔记",
+        "impressions": 844,
+        "read_rate": 8.29,
+        "read_rate_label": "8.29%",
+        "visits": 18,
+        "carts": 1
+      }
+    ]
+  },
+  "sourceSnippets": {
+    "monthlyScale": "来源: data/monthly_trend.csv\n变换: x轴=月份, 柱状=笔记数(左轴), 折线=总曝光(右轴)\n过滤: 顶部时间范围作用于月份字段(锚定每月1日)",
+    "monthlyEfficiency": "来源: data/monthly_trend.csv\n变换: 阅读率(左轴%)与单篇进店(右轴)双指标月度趋势\n过滤: 顶部时间范围作用于月份字段(锚定每月1日)",
+    "creatorCompare": "来源: data/creators.csv\n变换: 按创作者汇总全期笔记数、阅读率、进店、加购\n说明: 全期汇总统计, 不受时间过滤影响",
+    "patternWin": "来源: data/patterns.csv\n变换: 按标题句式统计单篇进店(降序), 标签显示数值\n说明: 全期汇总统计, 不受时间过滤影响",
+    "hookRank": "来源: data/hooks.csv\n变换: 按标题钩子词统计单篇进店(横向条形, 仅笔记数>=10的词)\n说明: 全期汇总统计, 不受时间过滤影响",
+    "topNotes": "来源: data/top_notes.csv\n变换: 按进店量取 Top20, 展示曝光、阅读率、进店、加购\n说明: 全期汇总统计, 不受时间过滤影响"
+  }
+}

@@ -1,0 +1,20 @@
+# 用户上传的原始数据（体积大、uuid 命名，不进版本控制）
+.uploads/
+
+# 清理备份（一次性归档，观察期后可删）
+.cleanup-backup-*/
+
+# 临时截图
+.screenshots/
+
+# 分享包 zip（可由源文件重新生成）
+.trae-html-share-packages/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统
+.DS_Store
+Thumbs.db
