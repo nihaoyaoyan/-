@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小红书内容工作流看板 v3.7</title>
+<title>小红书内容工作流看板 v3.8</title>
 <style>
   :root{
     --ink:#18202a; --muted:#66707d; --faint:#8b94a0;
@@ -200,7 +200,7 @@
       <div class="sub">鲜水湾系 · 流程以 workflow-v3.md 为准 · 规则以 rules-registry.md 为准</div>
     </div>
     <div class="ver">
-      <span class="pill">v3.7</span>
+      <span class="pill">v3.8</span>
       <span class="date">2026-08-24 更新</span>
     </div>
   </header>
@@ -218,7 +218,7 @@
   <section class="tab active" id="tab-overview">
 
     <div class="kpis">
-      <div class="kpi"><div class="v accent" id="kpi-ver">v3.7</div><div class="k">当前版本 · 本次更新接入去AI味规范</div></div>
+      <div class="kpi"><div class="v accent" id="kpi-ver">v3.8</div><div class="k">当前版本 · 默认接入海边原著妮妮底层风格</div></div>
       <div class="kpi"><div class="v">6<span style="font-size:13px;font-weight:600;"> 项</span></div><div class="k">输出强制清单 · 缺一即未完成</div></div>
       <div class="kpi"><div class="v" id="kpi-live">-</div><div class="k">去重窗口内有效标题（7天TTL）</div></div>
       <div class="kpi"><div class="v" id="kpi-filled">-</div><div class="k">已回填效果数据的笔记数</div></div>
@@ -256,7 +256,7 @@
     </div>
 
     <div class="card">
-      <h2 class="sec">去AI味四检速览 <span class="tag-new">v3.7 新增</span></h2>
+      <h2 class="sec">去AI味四检速览 <span class="tag-new">v3.7 规范</span></h2>
       <div class="tw"><table>
         <thead><tr><th>检项</th><th>判定问题</th><th>不过时的修复动作</th></tr></thead>
         <tbody>
@@ -279,7 +279,7 @@
       ① 产品确认：未说冰鲜默认冷冻（智利轮切），表述模糊必须先问，一条笔记只宣传一种规格一个价格；
       ② 规则加载：禁宣词 / 禁人群组合 / 术语规范逐项核对；
       ③ 去重加载：读取 title_history.json，标记7天内已用句式与标题；
-      ④ 语气确认：每次必问素人口吻还是商家口吻，禁止默认或猜测。
+      ④ 默认风格：三条通道默认加载海边原著妮妮；素人/商家口吻仅切换叙事模式，用户明确指定其他风格时覆盖。
     </div>
 
     <div class="lanes">
@@ -290,7 +290,7 @@
         <div class="step"><span class="n">2</span><div><b>买点 → 人群 → 场景</b><p>从三维映射表选取，自动过滤禁人群组合</p></div></div>
         <div class="step"><span class="n">3</span><div><b>生成10条选题+标题</b><p>前10字嵌S/A级词；对照历史去重；≤20字；按句式权重分配（主力合计≥4条，购买力反差≤1条，疑问互动≤1条）；开头3字不重复</p></div></div>
         <div class="step"><span class="n">4</span><div><b>用户选定1-3条标题</b><p>等待确认后再继续</p></div></div>
-        <div class="step"><span class="n">5</span><div><b>生成正文+标签+配图建议</b><p>结构按映射表；语气按检查点0确认结果；标签按S/A/B/C配比；记录封面公式类型供胜率统计；正文按去AI味规范生成（自然段串联/节奏配比/替换表/emoji密度）</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>生成正文+标签+配图建议</b><p>默认加载海边原著妮妮底层风格；素人/商家仅切换叙事模式；标签按S/A/B/C配比；记录封面公式类型供胜率统计；正文按去AI味规范生成（自然段串联/节奏配比/替换表/emoji密度）</p></div></div>
         <div class="step"><span class="n">6</span><div><b>合规检查 + 三感六度 + 去AI味四检</b><p>六度≥3项强；四检全过方可交付，不过当场修复复检</p></div></div>
         <div class="step"><span class="n">7</span><div><b>写入历史</b><p>标题+公式+句式+封面类型写入 title_history.json，过期日期+7天</p></div></div>
         <div class="step"><span class="n">8</span><div><b>效果回填</b><p>发布后7天内回填（见效果闭环）</p></div></div>
@@ -301,7 +301,7 @@
         <div class="fit">适用：直接给出标题 / 钩子 / 样稿方向</div>
         <div class="step"><span class="n">1</span><div><b>产品确认</b><p>检查点0全套执行，模糊必问</p></div></div>
         <div class="step"><span class="n">2</span><div><b>反查定位</b><p>从钩子反推公式类型+买点+人群+场景</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>直接生成</b><p>正文+10标签+配图建议；正文同步执行去AI味规范；指定库外语气时先索取定义</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>直接生成</b><p>默认加载海边原著妮妮底层风格；正文+10标签+配图建议；正文同步执行去AI味规范；指定库外语气时先索取定义</p></div></div>
         <div class="step"><span class="n">4</span><div><b>合规检查 + 三感六度自查</b><p>同 Channel A Step 6（含去AI味四检）</p></div></div>
         <div class="step"><span class="n">5</span><div><b>写入历史</b><p>同 Channel A Step 7（含句式与封面类型）</p></div></div>
         <div class="step"><span class="n">6</span><div><b>效果回填</b><p>同 Channel A Step 8</p></div></div>
@@ -310,11 +310,11 @@
       <div class="lane c">
         <h4>Channel C · 仿写 / 改写通道</h4>
         <div class="fit">适用：提供参考笔记（同行/跨行业）要求仿写为本产品笔记</div>
-        <div class="step"><span class="n">1</span><div><b>产品确认 + 参考笔记接收</b><p>检查点0全套（语气确认不豁免）；确认同行/跨行业</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>产品确认 + 参考笔记接收</b><p>检查点0全套；默认加载海边原著妮妮底层风格；确认同行/跨行业</p></div></div>
         <div class="step"><span class="n">2</span><div><b>参考笔记拆解</b><p>结构骨架/句式/情绪节奏/钩子词位置；品类词、人群词、价格、资质宣称及参考稿自身的AI味元素均属不可迁移项</p></div></div>
         <div class="step"><span class="n">3</span><div><b>通道判定</b><p>同行仿写：改写强度拉满防搬运；跨行业仿写：只借结构与情绪节奏，做品类词映射防语境错位</p></div></div>
         <div class="step"><span class="n">4</span><div><b>合规强制替换</b><p>违规表述一律替换为本品类合规表达；品类/人群/场景词映射本品类词库；标题前10字仍嵌本品类S/A级词</p></div></div>
-        <div class="step"><span class="n">5</span><div><b>生成</b><p>标题+正文+10标签+配图建议；7天去重；借结构不抄文字：与原文连续重合≤7字，标题相似度≤70%；正文执行去AI味规范</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>生成</b><p>默认加载海边原著妮妮底层风格；标题+正文+10标签+配图建议；7天去重；借结构不抄文字：与原文连续重合≤7字，标题相似度≤70%；正文执行去AI味规范</p></div></div>
         <div class="step"><span class="n">6</span><div><b>合规检查 + 三感六度自查</b><p>同 Channel A Step 6（含去AI味四检）</p></div></div>
         <div class="step"><span class="n">7</span><div><b>写入历史（带来源）</b><p>同 Channel A Step 7，另加 reference 字段 + reference_source 备注（可选）</p></div></div>
         <div class="step"><span class="n">8</span><div><b>效果回填</b><p>同 Channel A Step 8；月度复盘按 reference 分组对比胜率</p></div></div>
@@ -336,7 +336,7 @@
           <tr><td>极致夸赞型</td><td>用户分享型</td><td>用户口吻</td></tr>
         </tbody>
       </table></div>
-      <p class="note" style="margin-top:9px;">推荐语气仅作参考，最终以检查点0用户确认为准。</p>
+      <p class="note" style="margin-top:9px;">推荐语气仅作叙事模式参考；默认底层风格为海边原著妮妮，用户明确指定其他风格时覆盖。</p>
     </div>
 
   </section>
@@ -390,9 +390,9 @@
           <li><b>商家口吻：</b>真诚劝退 + ✅适合谁 + 数据背书 +"我家"自称</li>
           <li><b>用户口吻：</b>身份代入开场 + 全程第一人称 + 具体细节 + 口语化收尾</li>
           <li><b>沂蒙山下语气（借鉴）：</b>短句分行、回购叙事、具体数字与场景、横向对比、"~"收尾无堆emoji；只借语气不借人设，人设替换为本账号</li>
-          <li><b>蒸馏语气：</b>待用户提供定义后登记</li>
+          <li><b>海边原著妮妮风格（默认）：</b>价格/结果先行、群聊式开场、颗粒化证明、生活场景、轻促单收尾；只借表达机制，不借竞店事实</li>
         </ul>
-        <div class="quote">通用生活化要求：用生活细节、时间点、感官描写带出卖点，硬信息嵌进叙事；避免书面腔与说明书式罗列，卖点不用编号罗列一律自然段串联（细则见第10节）；多写"发生了什么"，少写"产品有什么"。每次生成前必问素人口吻/商家口吻，禁止默认。</div>
+        <div class="quote">默认底层风格为海边原著妮妮；素人/商家口吻只切换叙事身份。用生活细节、时间点、感官描写带出卖点，硬信息嵌进叙事；避免书面腔与说明书式罗列，卖点不用编号罗列一律自然段串联（细则见第10节）；多写"发生了什么"，少写"产品有什么"。</div>
       </div>
     </details>
 
@@ -408,7 +408,7 @@
             <tr><td>冰箱美学型</td><td>冰箱囤货/开箱氛围感</td><td>开箱、极致夸赞</td></tr>
           </tbody>
         </table></div>
-        <p class="note" style="margin-top:8px;">v3.5起封面仅选定公式类型记录供胜率统计，不再单独输出封面方案。默认值：未说明冰鲜→冷冻轮切；模糊→必须先问；未指定语气→必问；未指定规格→必问。</p>
+        <p class="note" style="margin-top:8px;">v3.5起封面仅选定公式类型记录供胜率统计，不再单独输出封面方案。默认值：未说明冰鲜→冷冻轮切；模糊→必须先问；默认底层风格→海边原著妮妮；未指定规格→必问。</p>
       </div>
     </details>
 
@@ -464,7 +464,7 @@
     </details>
 
     <details class="grp" open>
-      <summary>第10节 · 去AI味规范<span class="cnt">v3.7 新增</span></summary>
+      <summary>第10节 · 去AI味规范<span class="cnt">v3.7 规范</span></summary>
       <div class="grp-body">
         <h3 class="sub">10.1 四类症状禁令</h3>
         <div class="tw"><table>
@@ -607,14 +607,14 @@
   </section>
 
   <footer>
-    工作流看板 v3.7 · 数据源：content-generator/data/title_history.json（schema v4）· 流程定义见 workflow-v3.md · 规则登记见 rules-registry.md
+    工作流看板 v3.8 · 数据源：content-generator/data/title_history.json（schema v4）· 流程定义见 workflow-v3.md · 规则登记见 rules-registry.md
   </footer>
 
 </div>
 
 <script>
 const DATA = {
-  meta: { version: "v3.7", date: "2026-08-24", ttl_days: 7 },
+  meta: { version: "v3.8", date: "2026-08-24", ttl_days: 7 },
   principles: [
     ["单一事实来源","所有禁宣规则、术语、语气只登记在 rules-registry.md，口头规则落文档才生效"],
     ["确认前置","产品形态、规格在任何生成动作之前确认，不猜测"],

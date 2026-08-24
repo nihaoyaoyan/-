@@ -4,14 +4,15 @@
 海鲜产品（虾仁/三文鱼/盐田虾）的小红书内容生产工作区：爆款工作流 + 标题历史去重 + 数据复盘看板。
 
 ## 权威文档（唯一现役答案，冲突时以此为准）
-- `.trae/documents/workflow-v3.md` — 内容生成主工作流（当前 v3.7，三通道 A/B/C）
+- `.trae/documents/workflow-v3.md` — 内容生成主工作流（当前 v3.8，三通道 A/B/C）
 - `.trae/documents/rules-registry.md` — 禁宣规则登记表（第10节为去AI味规范）
 - `.trae/documents/content-workflow-with-structures.md` — 结构与数据底稿
+- `.trae/documents/product-prompts.md` + `content-generator/data/current-product-facts.js` — 产品事实与生成器运行时事实镜像；事实不完整时阻断生成
 - `content-generator/data/title_history.json` — 标题历史（schema v4，7天TTL去重，含 reference 字段）
 
 ## 怎么跑
 - 全部页面为纯静态 HTML，浏览器直接打开即可，无构建步骤
-- `workflow-dashboard/index.html` — 工作流看板（v3.7）
+- `workflow-dashboard/index.html` — 工作流看板（v3.8）
 - `note-review-dashboard/dashboard.py` — 笔记数据看板（可重新生成 dashboard_data.json）
 - `content-generator/index.html` — 内容生成器页面
 
@@ -22,6 +23,8 @@
 - **大文件批量编辑前先留存副本**（2026-08 曾发生看板被意外截断且无备份的事故）
 
 ## 当前状态（2026-08-24）
+- v3.8「海边原著妮妮默认风格」已接入 A/B/C：素人/商家仅为叙事模式，用户明确指定时覆盖
+- 产品事实已接入生成器：虾仁默认读取69元/约5顿；规格、价格或数量事实缺失时阻断，不随机补造
 - v3.7「去AI味」已全部落地：规范入库、工作流接入、看板重建并验证通过
 - 2026-08-24 完成无用文件清理（约 6.3M）：废弃文档、已执行计划稿、临时截图、可再生成分享包、早期封面图
 - 持续事项：笔记发布后向 title_history.json 回填 CTR 数据（7天TTL）

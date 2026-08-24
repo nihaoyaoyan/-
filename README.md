@@ -10,7 +10,7 @@
 │   ├── index.html                     # 交互式生成器页面
 │   ├── data/title_history.json        # 标题历史（schema v4，7天TTL去重）
 │   └── prompts/                       # 6 个子环节提示词
-├── workflow-dashboard/                # 工作流看板（v3.7）
+├── workflow-dashboard/                # 工作流看板（v3.8）
 ├── note-review-dashboard/             # 笔记数据看板 + dashboard.py
 ├── note-review-brief/                 # 复盘摘要页
 ├── 清洗后关键词/                       # 用户原始清洗产物
@@ -22,10 +22,11 @@
 
 | 文件 | 角色 | 说明 |
 |------|------|------|
-| `.trae/documents/workflow-v3.md` | 主工作流 | 三通道 A/B/C 流程，当前 v3.7 |
+| `.trae/documents/workflow-v3.md` | 主工作流 | 三通道 A/B/C 流程，当前 v3.8；默认海边原著妮妮底层风格 |
 | `.trae/documents/rules-registry.md` | 规则登记 | 禁宣规则 + 去AI味规范（第10节） |
 | `.trae/documents/content-workflow-with-structures.md` | 结构底稿 | 结构库与数据参考 |
 | `.trae/documents/product-prompts.md` | 产品配置 | 价格、规格、卖点、物流信息 |
+| `content-generator/data/current-product-facts.js` | 运行时事实源 | 生成器自动加载的产品事实镜像，缺失时阻断生成 |
 | `content-generator/data/title_history.json` | 标题数据 | 33条历史记录，7天TTL去重 |
 
 ## 交付口径
@@ -33,7 +34,7 @@
 - 正文 300-350 字
 - 交付前三道闸口：合规检查 → 三感六度（≥3项强）→ 去AI味四检（全过）
 - 默认不出封面，仅记录 cover_type 供胜率统计
-- 语气由用户二选一：素人口吻 / 商家口吻
+- 默认底层风格：海边原著妮妮；素人口吻 / 商家口吻为叙事模式，可由用户明确指定其他风格覆盖
 
 ## 本地运行
 
@@ -52,6 +53,7 @@ python3 note-review-dashboard/dashboard.py
 
 | 版本 | 日期 | 更新内容 |
 |------|------|---------|
+| v3.8 | 2026-08-24 | 海边原著妮妮风格接入 A/B/C 默认底层；保留素人/商家叙事模式；同步生成器、提示词和工作流看板；补充竞店事实隔离与低相似度边界 |
 | v3.7 | 2026-08-24 | 接入去AI味规范：rules-registry 新增第10节（四类症状禁令、正文禁数字罗列卖点硬规则、段落节奏配比、书面词替换表、emoji密度、去AI味四检），Channel A/B/C 生成与检查步骤同步接入，输出清单第6项并入四检；正文字数口径由300-600字统一为300-350字；rules-registry 第4节旧"清单最多3条"条款废止，更新日志顺延为第11节 |
 | v3.7（清理注记） | 2026-08-24 | 工作区清理：删除废弃文档6份、已执行计划稿5份、临时截图9张、分享包4个、早期封面图1张；同步文件地图。不改工作流逻辑，不升版本号 |
 | v3.6 | 2026-08-22 | 新增 Channel C 仿写/改写通道：用户提供参考笔记（同行/跨行业）经拆解、通道判定、合规强制替换后生成本品类笔记，写入历史带 reference 来源字段；title_history.json schema_version 升至4新增 reference 字段；月度复盘新增来源分组胜率 |

@@ -1218,7 +1218,7 @@
                 <div class="form-group">
                     <label class="form-label">内容风格</label>
                     <select class="form-select" id="contentStyle">
-                        <option value="merchant">商家口吻</option>
+                        <option value="merchant" selected>商家口吻</option>
                         <option value="user">用户口吻</option>
                     </select>
                 </div>
@@ -1258,6 +1258,7 @@
         <div class="loading-step" id="loadingStep">正在分析产品信息</div>
     </div>
 
+    <script src="data/current-product-facts.js"></script>
     <script>
         // 数据存储
         let sellingPoints = [];
@@ -1265,6 +1266,15 @@
         let scenes = [];
         let generatedContent = null;
         let contentHistory = JSON.parse(localStorage.getItem('contentHistory') || '[]');
+
+        function getProductFacts(productName) {
+            return window.XHS_PRODUCT_FACTS?.[productName] || null;
+        }
+
+        function getDefaultSpec(productFacts) {
+            if (!productFacts?.defaultSpecId) return null;
+            return productFacts.specs.find(spec => spec.id === productFacts.defaultSpecId) || null;
+        }
 
         // 产品-买点-人群-场景匹配数据（来自表格）
         const productData = {
@@ -1452,6 +1462,11 @@
                 alert('请选择产品名称');
                 return;
             }
+            const productFacts = getProductFacts(productName);
+            if (!productFacts || productFacts.status === 'blocked_until_facts_confirmed' || !getDefaultSpec(productFacts)) {
+                alert('该产品的价格/规格事实尚未完整登记，请先补齐产品事实源');
+                return;
+            }
             if (sellingPoints.length === 0) {
                 alert('请至少选择一个用户买点');
                 return;
@@ -1509,6 +1524,7 @@
             const platform = document.getElementById('contentPlatform').value;
             const style = document.getElementById('contentStyle').value;
             const notes = document.getElementById('additionalNotes').value;
+            const productFacts = getProductFacts(productName);
 
             // 只生成选题，其他内容在后续步骤中根据用户选择动态生成
             const topics = generateTopics(productName);
@@ -1518,6 +1534,8 @@
                 category,
                 platform,
                 style,
+                baseStyle: DEFAULT_BASE_STYLE,
+                productFacts,
                 scenes,
                 topics,
                 timestamp: new Date().toISOString()
@@ -1528,6 +1546,8 @@
 
         // 标题禁用句式黑名单
         const titleBlacklist = ['比想象中好吃', '没想到', '一定要试试', '爱了爱了', '一口就上头', '真的绝了', '冲冲冲', '不会有人不知道吧', '姐妹们冲', '救命', 'ww'];
+        const unsupportedFactPattern = /\d+\s*(?:元|块|大卡|斤|件|单|w|W|r|💰)|顺丰|包邮|限量|已售|卖了|销量|几折|优惠|券|无添加|无淀粉|掉秤|瘦了|减肥效果|蛋白质含量/;
+        const isTitleFactSafe = (text) => !unsupportedFactPattern.test(text);
 
         // 8种类型标题库
         const titleLibrary = {
@@ -1742,7 +1762,7 @@
             // 2. 菜谱/教程型 - 提升收藏和信任，提供实用价值，建立专业形象
             topics.push({
                 angle: '菜谱/教程型',
-                title: `${productName}的N种吃法，第${Math.floor(Math.random() * 3 + 2)}种太绝了`,
+                title: `${productName}的几种吃法，哪种最适合${sc || '日常'}`,
                 description: '提供实用价值，建立专业形象，提升收藏率',
                 tags: [productName, '教程', '做法', sc]
             });
@@ -1790,7 +1810,7 @@
             // 8. 数字型 - 增强可信度和说服力，用具体数据量化价值，降低决策成本
             topics.push({
                 angle: '数字型',
-                title: `${Math.floor(Math.random() * 10 + 5)}分钟搞定${sc}，${productName}太省心了`,
+                title: `${sc}的时候，${productName}这样做更省事`,
                 description: '用具体数据量化价值，降低决策成本，增强可信度',
                 tags: [productName, sc, '分钟', '省心']
             });
@@ -1806,8 +1826,8 @@
 
             const formulas = [
                 { type: '价格冲击型', templates: [
-                    () => `一盒才${Math.floor(Math.random() * 20 + 9)}块！重要的事情说三遍`,
-                    () => `善良使我定价${Math.floor(Math.random() * 10 + 9)}.9`
+                    () => `${productName}的价格，真的要算明白`,
+                    () => `把${productName}吃得省事，比盲目囤货重要`
                 ]},
                 { type: '亲情故事型', templates: [
                     () => `我爸天天催我发小红书卖${productName}`,
@@ -1830,8 +1850,8 @@
                     () => `再卖不出去要坏地里了`
                 ]},
                 { type: '爆单反馈型', templates: [
-                    () => `感谢小红书，我家${productName}已卖${Math.floor(Math.random() * 20 + 5)}W单`,
-                    () => `看到这个订单真的破防了`
+                    () => `后台总有人问，${productName}到底怎么吃`,
+                    () => `我把大家反复问的${productName}讲清楚了`
                 ]},
                 { type: '极致夸赞型', templates: [
                     () => `个人认为目前${sp}的${productName}（本人自封）`,
@@ -1845,6 +1865,7 @@
                 const text = template();
                 // 检查黑名单
                 const hasBlacklist = titleBlacklist.some(w => text.includes(w));
+                const hasUnsupportedFact = !isTitleFactSafe(text);
                 // 检查20字限制
                 const withinLimit = text.length <= 20;
                 // 真实打分逻辑
@@ -1864,7 +1885,7 @@
                 const typeWeights = { '价格冲击型': 8, '人群痛点型': 7, '时间打卡型': 6, '爆单反馈型': 6, '亲情故事型': 5, '悬念反常识型': 5, '产地稀缺型': 4, '极致夸赞型': 3 };
                 score += typeWeights[formula.type] || 0;
                 // 命中黑名单 -20分
-                if (hasBlacklist) score -= 20;
+                if (hasBlacklist || hasUnsupportedFact) score -= 20;
                 // 超过20字 -10分
                 if (!withinLimit) score -= 10;
                 // 随机微调 ±3分
@@ -1878,6 +1899,7 @@
                     score: score,
                     warnings: [
                         hasBlacklist ? '命中禁用句式黑名单' : '',
+                        hasUnsupportedFact ? '含未由当前输入提供的价格/销量/健康或物流事实' : '',
                         !withinLimit ? `超${text.length}字，限20字` : ''
                     ].filter(Boolean)
                 });
@@ -1901,7 +1923,7 @@
             if (libraryTitles.length > 0) {
                 // 随机选取8个标题，做变量替换
                 const shuffled = [...libraryTitles].sort(() => 0.5 - Math.random());
-                const selectedTitles = shuffled.slice(0, 8);
+                const selectedTitles = shuffled.filter(isTitleFactSafe).slice(0, 8);
 
                 titles = selectedTitles.map((text, index) => {
                     // 变量替换：将通用词替换为具体产品/人群/场景
@@ -1912,6 +1934,7 @@
 
                     // 检查黑名单
                     const hasBlacklist = titleBlacklist.some(w => processedText.includes(w));
+                    const hasUnsupportedFact = !isTitleFactSafe(processedText);
                     // 检查20字限制
                     const withinLimit = processedText.length <= 20;
 
@@ -1931,7 +1954,7 @@
                     };
                     score += typeWeights[topicAngle] || 5;
 
-                    if (hasBlacklist) score -= 20;
+                    if (hasBlacklist || hasUnsupportedFact) score -= 20;
                     if (!withinLimit) score -= 10;
                     score += Math.floor(Math.random() * 7) - 3;
                     score = Math.max(0, Math.min(100, score));
@@ -1943,6 +1966,7 @@
                         score: score,
                         warnings: [
                             hasBlacklist ? '命中禁用句式黑名单' : '',
+                            hasUnsupportedFact ? '含未由当前输入提供的价格/销量/健康或物流事实' : '',
                             !withinLimit ? `超${processedText.length}字，限20字` : ''
                         ].filter(Boolean)
                     };
@@ -1953,8 +1977,8 @@
             if (titles.length < 8) {
                 const formulas = [
                     { type: '价格冲击型', templates: [
-                        () => `一盒才${Math.floor(Math.random() * 20 + 9)}块！${productName}`,
-                        () => `善良使我定价${Math.floor(Math.random() * 10 + 9)}.9，${productName}`
+                        () => `${productName}的价格，真的要算明白`,
+                        () => `把${productName}吃得省事，比盲目囤货重要`
                     ]},
                     { type: '亲情故事型', templates: [
                         () => `我爸天天催我发小红书卖${productName}`,
@@ -1977,8 +2001,8 @@
                         () => `${productName}再不买要没了，${cr || '姐妹们'}快冲`
                     ]},
                     { type: '转化/活动型', templates: [
-                        () => `感谢小红书，${productName}已卖${Math.floor(Math.random() * 20 + 5)}W单`,
-                        () => `看到这个订单真的破防了，${productName}太火了`
+                        () => `后台总有人问，${productName}到底怎么吃`,
+                        () => `我把大家反复问的${productName}讲清楚了`
                     ]},
                     { type: '极致夸赞型', templates: [
                         () => `${productName}是我吃过最好的（本人自封）`,
@@ -1993,6 +2017,7 @@
                     const text = template();
 
                     const hasBlacklist = titleBlacklist.some(w => text.includes(w));
+                    const hasUnsupportedFact = !isTitleFactSafe(text);
                     const withinLimit = text.length <= 20;
 
                     let score = 60;
@@ -2006,7 +2031,7 @@
                     const typeWeights = { '价格冲击型': 8, '人群痛点型': 7, '时间打卡型': 6, '转化/活动型': 6, '亲情故事型': 5, '悬念反常识型': 5, '产地稀缺型': 4, '极致夸赞型': 3 };
                     score += typeWeights[formula.type] || 0;
 
-                    if (hasBlacklist) score -= 20;
+                    if (hasBlacklist || hasUnsupportedFact) score -= 20;
                     if (!withinLimit) score -= 10;
                     score += Math.floor(Math.random() * 7) - 3;
                     score = Math.max(0, Math.min(100, score));
@@ -2018,6 +2043,7 @@
                         score: score,
                         warnings: [
                             hasBlacklist ? '命中禁用句式黑名单' : '',
+                            hasUnsupportedFact ? '含未由当前输入提供的价格/销量/健康或物流事实' : '',
                             !withinLimit ? `超${text.length}字，限20字` : ''
                         ].filter(Boolean)
                     });
@@ -2027,135 +2053,62 @@
             return titles.sort((a, b) => b.score - a.score);
         }
 
-        // 生成正文（模仿爆款内容结构）
-        // 方案1：从产品具体细节或使用体验出发
-        // 方案2：用随机种子决定切入角（反常识吃法、意外使用场景、被忽略的产品细节、跨品类对比）
-        function generateMainContent(productName, style, selectedTitle) {
+        // 默认底层风格：海边原著妮妮；商家/用户仅切换叙事模式
+        const DEFAULT_BASE_STYLE = 'haibian-yuanzhu-nini';
+        const NINI_TITLE_MOTHERS = ['价格反差', '结果先行', '身份代入', '疑问/感叹', '个人背书', '产品段位'];
+
+        function inferNiniTitleMother(title) {
+            const text = typeof title === 'string' ? title : (title?.text || '');
+            if (/\d|便宜|价格|块|元|到手/.test(text)) return '价格反差';
+            if (/吃|够|解决|省|方便|撑|饱/.test(text)) return '结果先行';
+            if (/姐妹|宝宝|打工人|上班|减脂|独居/.test(text)) return '身份代入';
+            if (/谁懂|怎么|为什么|到底|！|!|？|\?/.test(text)) return '疑问/感叹';
+            if (/我爸|老爸|粉丝|后台|反馈|全公司/.test(text)) return '个人背书';
+            return '产品段位';
+        }
+
+        function buildStyleAudit(style, selectedTitle, productFacts) {
+            const spec = getDefaultSpec(productFacts);
+            return {
+                baseStyle: DEFAULT_BASE_STYLE,
+                voiceMode: style === 'merchant' ? 'merchant' : 'user',
+                titleMother: inferNiniTitleMother(selectedTitle),
+                mechanisms: ['群聊式开场', '结果/价格锚点', '颗粒化证明', '生活场景', '轻促单收尾'],
+                factStatus: spec
+                    ? `已加载 ${productFacts.source}：${spec.netWeight} / ¥${spec.price}${spec.meals ? ` / 约${spec.meals}顿` : ''}`
+                    : '产品事实未完整登记，已阻断生成'
+            };
+        }
+
+        // 生成正文：只使用当前输入事实，不随机制造价格、销量、营养或物流数据
+        function generateMainContent(productName, style, selectedTitle, productFacts) {
             const isMerchant = style === 'merchant';
-            const sp = sellingPoints[0] || '';
-            const cr = targetAudience[0] || '';
-            const sc = scenes[0] || '';
-            
-            // 随机选择方案（50%概率方案1，50%概率方案2）
-            const useScheme2 = Math.random() > 0.5;
-            
-            let content = '';
+            const sp = sellingPoints[0] || '顺手好做';
+            const cr = targetAudience[0] || '想吃得省事的人';
+            const sc = scenes[0] || '忙完回家';
+            const extraScene = scenes[1] || scenes[0] || '日常吃饭';
+            const titleText = typeof selectedTitle === 'string' ? selectedTitle : (selectedTitle?.text || '');
+            const hook = titleText || `${cr}，我最近把${productName}这样安排上了`;
+            const spec = getDefaultSpec(productFacts);
+            const factLine = spec
+                ? `规格${spec.netWeight}，${spec.price}元${spec.meals ? `约${spec.meals}顿` : ''}。`
+                : '';
+            const audienceLine = isMerchant
+                ? `我家做${productName}，这次更想把它讲明白：它适合${cr}，不适合只看夸张承诺的人。`
+                : `我是${cr}，最近在找一种不用费太多时间，也能把饭好好吃完的办法。`;
 
-            if (isMerchant) {
-                // ========== 商家口吻 ==========
-                
-                // 爆款结构：反套路开头（建立信任）
-                content += `我家${productName}真心不适合所有人购买\n`;
-                content += `真心的，不适合所有人购买\n\n`;
-
-                // 爆款结构：劝退筛选（❌ 不适合谁）
-                content += `❌追求超低价的别买，我家只做真材实料，做不到白菜价\n`;
-                content += `❌吃惯了泡水${productName}的别买，我家${productName}没有任何添加\n`;
-                content += `❌没冰箱的，不能当天签收的也别买\n\n`;
-
-                // 爆款结构：精准推荐（✅ 适合谁 + 具体场景）
-                targetAudience.slice(0, 3).forEach((audience, i) => {
-                    const scene = scenes[i] || sc;
-                    content += `✅${audience}可以试试，${sellingPoints[i] || sp}，${scene}超方便\n`;
-                });
-                content += '\n';
-
-                // 方案2特有：切入角（反常识/意外场景/被忽略细节/跨品类对比）
-                if (useScheme2) {
-                    const angles = [
-                        `很多人不知道，${productName}${sp ? '的' + sp : ''}其实${scenes[1] || '做快手菜'}最香\n\n`,
-                        `我家${productName}和外面不一样的是，${sp ? sp + '，' : ''}煮久也不会老\n\n`,
-                        `别拿我家${productName}和山姆比，真不够打的\n\n`,
-                        `意外发现${productName}${scenes[2] || '做早餐'}居然这么合适\n\n`
-                    ];
-                    content += angles[Math.floor(Math.random() * angles.length)];
-                }
-
-                // 爆款结构：场景延伸（具体吃法）
-                content += `${productName}${scenes[0] || ''}，${scenes[1] || scenes[0] || ''}，${scenes[2] || ''}......\n\n`;
-
-                // 爆款结构：数据背书（销量/复购）
-                content += `我家${productName}已卖${(Math.random() * 20 + 5).toFixed(1)}W单，老客户回头客特别多\n`;
-                content += `只做良心商家，保质保量包售后\n`;
-                
-                // 爆款结构：行动指令（具体动作结尾）
-                content += `链接在左下角，先囤一包试试`;
-
-            } else {
-                // ========== 用户口吻 ==========
-                
-                if (useScheme2) {
-                    // ===== 方案2：随机切入角 =====
-                    const cutAngles = [
-                        // 切入角1：反常识吃法
-                        {
-                            hook: `谁说${productName}只能${scenes[0] || '炒着吃'}？我偏要${scenes[1] || '凉拌'}！`,
-                            body: `结果意外的好吃！${sp ? sp + '，' : ''}口感完全不一样了。我一般是${scenes[0] || '早上'}直接${scenes[1] || '拌沙拉'}，${cr || '姐妹们'}真的可以试试这种吃法。`,
-                            detail: `关键是${sp || '方便'}，撕开包装就能吃，不用二次处理。`
-                        },
-                        // 切入角2：意外使用场景
-                        {
-                            hook: `${scenes[2] || '加班'}到半夜，意外发现${productName}这么吃太绝了`,
-                            body: `本来只想随便对付一口，结果${sp ? sp + '的' + productName : productName}让我惊艳了。${scenes[0] || '简单加热'}一下，${scenes[1] || '配点蔬菜'}就是一顿。`,
-                            detail: `最让我惊喜的是${sp || '口感'}，完全不输外面卖的。`
-                        },
-                        // 切入角3：被忽略的产品细节
-                        {
-                            hook: `买了这么多次${productName}，才发现这个细节！`,
-                            body: `原来${sp ? sp + '的' + productName : productName}，${scenes[0] || '解冻后'}${scenes[1] || '直接吃'}口感最好。我之前都${scenes[2] || '煮太久'}，难怪不好吃。`,
-                            detail: `现在我知道了，${scenes[0] || '简单处理'}就行，${sp || '原汁原味'}。`
-                        },
-                        // 切入角4：跨品类对比
-                        {
-                            hook: `吃了${productName}才知道，以前吃的都是啥啊`,
-                            body: `以前吃${scenes[2] || '外卖'}，现在换成${sp ? sp + '的' + productName : productName}，${scenes[0] || '自己做'}。差别太大了！`,
-                            detail: `${productName}${sp ? '的' + sp : ''}，${scenes[1] || '吃起来'}真的不一样。`
-                        }
-                    ];
-                    
-                    const angle = cutAngles[Math.floor(Math.random() * cutAngles.length)];
-                    content += angle.hook + '\n\n';
-                    content += angle.body + '\n\n';
-                    content += angle.detail + '\n\n';
-                    
-                    // 数据具象化
-                    content += `一根才${Math.floor(Math.random() * 50 + 50)}大卡，蛋白质含量是一个鸡蛋的${Math.floor(Math.random() * 2 + 1)}倍！\n\n`;
-                    
-                } else {
-                    // ===== 方案1：从具体细节/体验出发 =====
-                    
-                    // 爆款结构：身份开场 + 痛点共鸣
-                    const hooks = [
-                        `作为一个${cr}，找到${sp}的${productName}太难了`,
-                        `${sc}的时候，我发现了${productName}的这个细节`,
-                        `买了这么多次${productName}，这次真的被${sp || '口感'}惊艳到了`
-                    ];
-                    content += hooks[Math.floor(Math.random() * hooks.length)] + '\n\n';
-
-                    // 爆款结构：具体细节描述（调动感官）
-                    const details = [
-                        `我买的这个${productName}，${sp}，掰开肉眼可见${['纹理清晰', '肉质紧实', '色泽透亮'][Math.floor(Math.random() * 3)]}。`,
-                        `最让我惊喜的是${sp}，${['入口即化', 'Q弹有嚼劲', '鲜嫩多汁'][Math.floor(Math.random() * 3)]}，完全不输外面卖的。`,
-                        `说到${sp}，我买的这个${productName}${['没有腥味', '自带鲜甜', '处理得很干净'][Math.floor(Math.random() * 3)]}，真的要给满分。`
-                    ];
-                    content += details[Math.floor(Math.random() * details.length)] + '\n\n';
-
-                    // 爆款结构：使用场景（代入感）
-                    content += `我一般在${sc}的时候吃，${['5分钟搞定', '不用开火', '撕开就能吃'][Math.floor(Math.random() * 3)]}。`;
-                    content += `感觉${['生活质量提升了不少', '体验感拉满', '真的离不开它了'][Math.floor(Math.random() * 3)]}。\n\n`;
-
-                    // 爆款结构：数据对比（增强可信度）
-                    content += `一根热量才${Math.floor(Math.random() * 50 + 50)}大卡，蛋白质含量是一个鸡蛋的${Math.floor(Math.random() * 2 + 1)}倍！\n\n`;
-                }
-
-                // 爆款结构：结尾（具体动作）
-                const endings = [
-                    `链接在左下角，先囤两包试试`,
-                    `左下角直接拍，可以先少买两包试试`,
-                    `链接在左下角，买两包回去试试`
-                ];
-                content += endings[Math.floor(Math.random() * endings.length)];
-            }
+            let content = [
+                hook,
+                audienceLine,
+                factLine,
+                `我最在意的是${sp}。把${productName}放进当下这顿饭里，先看它能不能解决眼前的麻烦，再谈是不是适合长期放在冰箱里。`,
+                `我会在${sc}的时候处理它，顺手搭配${extraScene}。如果页面里写了具体规格、价格或处理方式，就只按当前商品事实说明，不用样本里的数字替代。`,
+                `我还会把${sellingPoints[1] || '另一个细节'}一起放进这顿饭里，先按自己的实际做法处理，再看它和${extraScene}搭不搭。这样一顿饭有动作、有口感，也不会只剩一句空泛的好吃。`,
+                `对${cr}来说，省下来的不只是一个处理步骤，还有临时想吃饭时不用重新想一遍。`,
+                isMerchant
+                    ? `喜欢这种实在、动作少的吃法，可以先从一顿日常吃法开始，按自己的习惯安排。`
+                    : `这次让我留下印象的不是一句夸张评价，而是${productName}确实能嵌进我的日常。想试的话，先从一顿日常吃法开始，按自己的习惯安排。`
+            ].join('\n\n');
 
             // 合规过滤
             contentBlacklist.forEach(word => {
@@ -2173,9 +2126,9 @@
         }
 
         // 根据标题生成完整内容（正文、标签、配图、合规）
-        function generateContentByTitle(productName, selectedTitle, style) {
+        function generateContentByTitle(productName, selectedTitle, style, productFacts) {
             // 1. 生成正文（传入selectedTitle用于方案选择）
-            const content = generateMainContent(productName, style, selectedTitle);
+            const content = generateMainContent(productName, style, selectedTitle, productFacts);
 
             // 2. 生成标签
             const tags = generateTags(productName);
@@ -2190,7 +2143,8 @@
                 content,
                 tags,
                 imageSuggestions,
-                compliance
+                compliance,
+                styleAudit: buildStyleAudit(style, selectedTitle, productFacts)
             };
         }
 
@@ -2430,6 +2384,9 @@
                     <div class="compliance-issues" id="complianceIssues">
                         <!-- 合规问题将由 selectTitle 动态生成 -->
                     </div>
+                    <div class="compliance-issues" id="styleAudit" aria-live="polite">
+                        <!-- 风格审计将由 selectTitle 动态生成 -->
+                    </div>
                 </div>
 
                 <!-- 导出操作 -->
@@ -2510,7 +2467,9 @@
 
             const newContent = generateMainContent(
                 generatedContent.productName,
-                generatedContent.style
+                generatedContent.style,
+                document.querySelector('.title-option.selected .title-text')?.textContent || '',
+                generatedContent.productFacts
             );
 
             generatedContent.content = newContent;
@@ -2654,7 +2613,8 @@
             const contentResult = generateContentByTitle(
                 generatedContent.productName,
                 selectedTitle,
-                generatedContent.style
+                generatedContent.style,
+                generatedContent.productFacts
             );
 
             // 保存生成的内容到 generatedContent
@@ -2662,6 +2622,7 @@
             generatedContent.tags = contentResult.tags;
             generatedContent.imageSuggestions = contentResult.imageSuggestions;
             generatedContent.compliance = contentResult.compliance;
+            generatedContent.styleAudit = contentResult.styleAudit;
 
             hideLoading();
 
@@ -2742,6 +2703,12 @@
                 } else {
                     complianceIssues.innerHTML = '';
                 }
+            }
+
+            const styleAudit = document.getElementById('styleAudit');
+            if (styleAudit && contentResult.styleAudit) {
+                const audit = contentResult.styleAudit;
+                styleAudit.innerHTML = `<div class="issue-item"><span class="issue-type">风格</span><div class="issue-content">默认底层：${audit.baseStyle} ｜ 叙事模式：${audit.voiceMode} ｜ 标题母体：${audit.titleMother}<br>表达机制：${audit.mechanisms.join('、')}<br>事实状态：${audit.factStatus}</div></div>`;
             }
 
             // 显示正文、标签、配图、合规区域和导出按钮
