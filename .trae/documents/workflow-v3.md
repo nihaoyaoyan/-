@@ -34,7 +34,7 @@
 |------|------|------|
 | `.trae/documents/workflow-v3.md` | 主流程 | 本文档，唯一入口 |
 | `.trae/documents/rules-registry.md` | 规则登记表 | 禁宣词/禁人群/术语规范/语气库/句式胜率/钩子词库，单一事实来源 |
-| `.trae/documents/product-prompts.md` | 产品配置 | 价格、规格、卖点、物流信息（冷冻整条三文鱼：7斤¥338 / 8斤¥368 / 10斤¥438，轮切好发货，禁宣生食） |
+| `.trae/documents/product-prompts.md` | 产品配置 | 虾仁、冷冻轮切三文鱼、三文鱼墩墩、盐田虾的价格、规格、卖点与物流信息；冷冻产品禁宣生食，三文鱼墩墩的可生食仅按本品证据对应 |
 | `content-generator/data/current-product-facts.js` | 生成器运行时事实源 | 由 product-prompts.md 同步维护；生成器自动加载，事实缺失时阻断，不随机补造 |
 | `.trae/documents/content-workflow-with-structures.md` | 数据库 | 三维映射表 + 8种标题公式 + 5种正文结构库；其流程章节已废弃，仅作数据库使用 |
 | `.trae/documents/haibian-yuanzhu-nini-style-guide.md` | 默认风格指南 | 海边原著妮妮样本的表达机制、迁移规则与竞店事实边界 |

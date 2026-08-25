@@ -50,6 +50,29 @@ window.XHS_PRODUCT_FACTS = {
     sourceVersion: "待核验",
     status: "blocked_until_facts_confirmed"
   },
+  "三文鱼墩墩": {
+    productName: "三文鱼墩墩",
+    category: "冷藏即食三文鱼小方",
+    origin: "挪威",
+    species: "大西洋鲑鱼",
+    defaultSpecId: "salmon-dun-150g-489",
+    specs: [
+      { id: "salmon-dun-150g-489", label: "150g/盒", netWeight: "150g/盒", price: 48.9, unitPrice: 48.9 }
+    ],
+    sellingPoints: ["一人食", "小包装", "油脂香气柔和突出", "腥感低", "肉质紧实弹润", "入口软嫩", "可生食"],
+    audiences: ["独居/一人食", "学生党", "日料爱好者", "厨房小白", "都市白领"],
+    scenes: ["一人食", "三文鱼刺身", "牛油果三文鱼", "日料摆盘", "开学晚餐"],
+    logistics: ["顺丰发货", "坏单包赔"],
+    rawConsumption: {
+      allowed: true,
+      basis: "用户提供：GB 10136",
+      verificationNote: "发布前须确保包装、检测或商品页材料对应本品"
+    },
+    storage: "冷藏保存",
+    shelfLife: "5天",
+    source: ".trae/documents/product-prompts.md",
+    sourceVersion: "2026-08-25"
+  },
   "盐田虾": {
     productName: "盐田虾",
     category: "冷冻整虾（活虾速冻）",
