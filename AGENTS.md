@@ -8,7 +8,8 @@
 - `.trae/documents/rules-registry.md` — 禁宣规则登记表（第10节为去AI味规范）
 - `.trae/documents/content-workflow-with-structures.md` — 结构与数据底稿
 - `.trae/documents/product-prompts.md` + `content-generator/data/current-product-facts.js` — 产品事实与生成器运行时事实镜像；事实不完整时阻断生成
-- `content-generator/data/title_history.json` — 标题历史（schema v4，7天TTL去重，含 reference 字段）
+- `content-generator/data/title_history.json` — 标题历史（schema v5，7天TTL去重，含 reference 与 base_record_id 字段）
+- 飞书台账 Base（`lark-cli base +record-upsert` 写入）— base_token=`BioHbhkQJaPfewsehW6cGVdonTb`，table_id=`tblUf5yfPhwhHBWP`，表名「笔记台账」，Base「鲜水湾笔记台账」
 
 ## 怎么跑
 - 全部页面为纯静态 HTML，浏览器直接打开即可，无构建步骤
@@ -28,4 +29,5 @@
 - 2026-08-25 新增三文鱼墩墩：挪威大西洋鲑鱼，150g/盒、48.9元、冷藏5天；可生食依据登记为GB 10136，须与本品证据对应
 - v3.7「去AI味」已全部落地：规范入库、工作流接入、看板重建并验证通过
 - 2026-08-24 完成无用文件清理（约 6.3M）：废弃文档、已执行计划稿、临时截图、可再生成分享包、早期封面图
-- 持续事项：笔记发布后向 title_history.json 回填 CTR 数据（7天TTL）
+- v3.9「飞书台账 Base」已落地：笔记三道闸口交付后自动写入飞书多维表格（每篇一行），记录ID回写 title_history.json 的 base_record_id 字段
+- 持续事项：笔记写入 Base 后回填 CTR 数据时，需同步更新飞书 Base 对应记录（用 base_record_id 定位）与 title_history.json 的 performance

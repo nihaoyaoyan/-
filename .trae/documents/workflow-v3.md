@@ -1,6 +1,6 @@
-# 小红书内容生成工作流 v3.8
+# 小红书内容生成工作流 v3.9
 
-> **版本**：v3.8 ｜ **更新日期**：2026-08-24
+> **版本**：v3.9 ｜ **更新日期**：2026-08-26
 > **本文档是工作流的唯一入口**。与旧文档（content-workflow-with-structures.md 的流程章节、content-generator/prompts/workflow.md）冲突时，以本文档为准。
 
 ---
@@ -53,7 +53,8 @@
 
 | 文件 | 角色 | 说明 |
 |------|------|------|
-| `content-generator/data/title_history.json` | 去重+效果记录 | 已用标题（7天过期）+公式/句式/封面类型+来源（reference）+发布后效果回填（阅读/进店/加购） |
+| `content-generator/data/title_history.json` | 去重+效果记录 | 已用标题（7天过期）+公式/句式/封面类型+来源（reference）+base_record_id（飞书 Base 记录ID）+发布后效果回填（阅读/进店/加购） |
+| 飞书台账 Base（token 见 AGENTS.md） | 飞书沉淀视图 | 每篇笔记一行：标题/正文/标签/产品/语气/标题公式/正文结构/来源/状态 + 曝光/点击/阅读/进店/加购等回填数字字段（v3.9 新增，写入链路见11.6） |
 | `清洗后关键词/月度复盘.md` | 月度复盘结论 | 第11.2节的输出落点，含基准值（阅读率P75=8.5%、单篇进店基准5.29等） |
 | `.uploads/` 逐月搜索词数据 | 原始输入 | 2025-05至今的月度搜索词xlsx + 笔记维度分析xlsx，月度复盘的数据来源（见11.5） |
 
@@ -122,7 +123,8 @@
 | Step 5 | 生成正文+标签+配图建议 | ① 默认加载海边原著妮妮底层风格，正文结构按"标题公式→正文结构映射表"选择 ② 素人/商家口吻只决定叙事模式，人设固定为账号人设 ③ 用户明确指定其他风格时覆盖默认 ④ 标签10个按S/A/B/C配比 ⑤ 选定封面公式类型（仅作记录供胜率统计，不输出封面主文案与构图描述） ⑥ 正文按去AI味规范生成（rules-registry.md 第10节：卖点自然段串联、段落节奏配比、书面词替换表、emoji密度） |
 | Step 6 | 合规检查 + 三感六度 + 去AI味四检 | ① 对照规则登记表逐项合规检查 ② 对照 `rules-registry.md` 第9节六度逐项评强弱，≥3项为强；不足则按该节修复抓手修改后复检 ③ 对照第10节执行去AI味四检（收尾/对称/书面/emoji），四项全过方可交付；不过当场修复后复检 |
 | Step 7 | 写入历史 | 标题+公式+句式+封面类型写入 title_history.json，标注过期日期（+7天） |
-| Step 8 | 效果回填 | 发布后7天内回填笔记数据（见第11节 效果闭环） |
+| Step 8 | 写入飞书 Base | 本笔记按字段表组装写入飞书台账 Base（`lark-cli base +record-upsert --as user`），返回 record_id 回写 title_history.json 该记录的 base_record_id 字段，后续用 `+record-share-link-create` 生成记录链接回填「记录链接」字段；链路详见11.6节 |
+| Step 9 | 效果回填 | 发布后7天内回填笔记数据（见第11节 效果闭环）；同步用 base_record_id 更新飞书 Base 对应记录 |
 
 ---
 
@@ -137,7 +139,8 @@
 | Step 3 | 直接生成 | 默认加载海边原著妮妮底层风格；素人/商家口吻只决定叙事模式；正文同步执行去AI味规范（rules-registry.md 第10节）；用户另指定语气库外的语气时，先向用户索取定义 |
 | Step 4 | 合规检查 + 三感六度自查 | 同 Channel A Step 6 |
 | Step 5 | 写入历史 | 同 Channel A Step 7（含句式与封面类型） |
-| Step 6 | 效果回填 | 同 Channel A Step 8 |
+| Step 6 | 写入飞书 Base | 同 Channel A Step 8 |
+| Step 7 | 效果回填 | 同 Channel A Step 9 |
 
 ---
 
@@ -156,7 +159,8 @@
 | Step 5 | 生成 | 标题+正文+10标签+配图建议；默认用海边原著妮妮底层风格，参考笔记只提供结构和情绪节奏；对照 title_history.json 7天去重；借结构不抄文字：与参考原文连续重合≤7字，生成标题与参考标题相似度≤70%（按第10节相似度口径） |
 | Step 6 | 合规检查 + 三感六度自查 | 同 Channel A Step 6 |
 | Step 7 | 写入历史 | 同 Channel A Step 7，另加 reference 字段 + reference_source（参考笔记出处备注，可选） |
-| Step 8 | 效果回填 | 同 Channel A Step 8；月度复盘按 reference 分组对比胜率 |
+| Step 8 | 写入飞书 Base | 同 Channel A Step 8，来源字段按 reference 映射（原创/同行仿写/跨行业仿写） |
+| Step 9 | 效果回填 | 同 Channel A Step 9；月度复盘按 reference 分组对比胜率 |
 
 ---
 
@@ -279,6 +283,28 @@
 - 笔记数据：用户提供（创作后台截图或手动报数）
 - 搜索数据：`.uploads/` 中的逐月搜索词数据文件（2025-05至今）
 
+### 11.6 写入飞书 Base（自动化上传链路，v3.9）
+
+笔记通过三道闸口（合规 → 三感六度≥3强 → 去AI味四检全过）后，按本小节写入飞书台账 Base。连接信息（base_token / table_id）见 AGENTS.md，身份一律 `--as user`。
+
+1. 读连接信息：从 AGENTS.md 取 base_token、table_id；缺失时先 `lark-cli base +url-resolve --url "<base链接>"` 补取。
+2. 写前读字段：`lark-cli base +field-list --base-token <bt> --table-id <tid> --as user`，确认可写字段名与类型（防 `1254015`）。
+3. 组装 CellValue（字段名做 key，对照文件地图2.3 字段表）：
+   - text：标题 / 正文 / 标签（`、`拼接）；
+   - select：产品 / 语气 / 标题公式 / 正文结构 / 来源 / 状态 → 选项名**数组**（如 `"状态":["已交付"]`）；
+   - 只读与回填数字字段本次不写（状态写入时固定 `已交付`）。
+4. 写入：
+   ```
+   lark-cli base +record-upsert --base-token <bt> --table-id <tid> \
+     --json '{"标题":"...","正文":"...","标签":"...","产品":["无保水剂虾仁"],"语气":["用户口吻"],"标题公式":["悬念反常识型"],"正文结构":["反常识认知型"],"来源":["原创"],"状态":["已交付"]}' --as user
+   ```
+   以返回 `created:true` 且取得 `record.id` 判定成功。
+5. 生成链接：`+record-share-link-create`（执行前先取该命令 `--help` 校验参数）取得记录链接，回填「记录链接」字段（url style Markdown 链接）。
+6. 本地留存：把 `record.id` 回写 title_history.json 对应记录新增 `base_record_id` 字段。
+7. 回填闭环：发布后数据到位时，用 `base_record_id` 定位，`+record-batch-update` 更新数字字段与状态，并同步更新 title_history.json 的 performance。
+
+错误恢复：`missing_scopes`/`hint` → RequestAuthorization(`trae-remote-official:lark::feishu`) 后原身份重试；`base_token invalid` → 检查是否错传 wiki/workspace token，改 `+url-resolve`；`1254015` → `+field-list` 后按 CellValue 改值；`1254291` → 串行+短暂等待重试；`1254104` → 分批≤200；`READONLY/ignored_fields` → 移除只读字段。不确定是否已建时先按标题 `+record-search/list` 查重再新建或更新，禁止无脑重试造成重复行。
+
 ---
 
 ## 12. 评论区转化SOP
@@ -322,6 +348,7 @@
 
 | 版本 | 日期 | 更新内容 |
 |------|------|---------|
+| v3.9 | 2026-08-26 | 新增「写入飞书 Base」：笔记三道闸口交付后自动写入飞书台账 Base（每篇一行，字段化：标题/正文/标签/产品/语气/标题公式/正文结构/来源/状态 + 回填数字字段），返回 record_id 回写 title_history.json 的 base_record_id 字段；Channel A/B/C 三通道在「写入历史」与「效果回填」之间插入该步骤，效果回填顺延一位；新增11.6节写入链路；title_history.json schema_version 升至5；AGENTS.md 登记 Base token；效果回填同步更新 Base 记录 |
 | v3.8 | 2026-08-24 | 登记海边原著妮妮为 A/B/C 默认底层风格；保留素人/商家叙事模式；同步接入规则登记表、生成器、提示词和工作流看板；补充竞店事实隔离与低相似度边界 |
 | v3.7 | 2026-08-24 | 接入去AI味规范：rules-registry 新增第10节（四类症状禁令、正文禁数字罗列卖点硬规则、段落节奏配比、书面词替换表、emoji密度、去AI味四检），Channel A/B/C 生成与检查步骤同步接入，输出清单第6项并入四检；正文字数口径由300-600字统一为300-350字；rules-registry 第4节旧"清单最多3条"条款废止，更新日志顺延为第11节 |
 | v3.7（清理注记） | 2026-08-24 | 工作区清理：删除废弃文档6份、已执行计划稿5份、临时截图9张、分享包4个、早期封面图1张（副本见 `.cleanup-backup-20260824/`）；同步第2节文件地图。不改工作流逻辑，不升版本号 |
