@@ -604,6 +604,46 @@
       "created_at": "2026-08-22",
       "expires_at": "2026-08-29",
       "performance": null
+    },
+    {
+      "title": "鱼油先别买了，三文鱼块就够了🐟",
+      "product": "智利轮切三文鱼（冷冻，块装中段尾段）",
+      "spec": "1000g（6-12块）¥118",
+      "formula": "悬念反常识型",
+      "sentence_pattern": "听劝替代体（库外句式：放弃A改用B）",
+      "structure": "用户分享型",
+      "cover_type": "产品+价格型",
+      "reference": "原创",
+      "created_at": "2026-08-25",
+      "expires_at": "2026-09-01",
+      "performance": null
+    },
+    {
+      "title": "我爸99三斤，我妈还要顺丰包邮，我：中",
+      "product": "盐田虾（冷冻整虾，有机盐田养殖）",
+      "spec": "三斤装 3斤 ¥99",
+      "formula": "亲情故事型",
+      "sentence_pattern": "家人对话体（库外句式）",
+      "structure": "主理人故事型",
+      "cover_type": "产品+价格型",
+      "reference": "原创",
+      "created_at": "2026-08-25",
+      "expires_at": "2026-09-01",
+      "performance": null
+    },
+    {
+      "title": "善良使我定价99/箱，但凡口感不好回来真实我",
+      "product": "盐田虾（冷冻整虾，有机盐田养殖）",
+      "spec": "三斤装 3斤 ¥99",
+      "formula": "价格冲击型（坦诚挑战变体）",
+      "sentence_pattern": "坦诚挑战体",
+      "structure": "销量背书型",
+      "cover_type": "产品+价格型",
+      "reference": "原创",
+      "note_record": "与前条盐田虾99三斤笔记同品同价，用户确认照发，建议发布间隔≥7天",
+      "created_at": "2026-08-25",
+      "expires_at": "2026-09-01",
+      "performance": null
     }
   ]
 }

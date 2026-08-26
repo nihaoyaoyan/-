@@ -79,13 +79,14 @@ window.XHS_PRODUCT_FACTS = {
     origin: "盐田",
     defaultSpecId: "saltfield-2-jin-79",
     specs: [
-      { id: "saltfield-2-jin-79", label: "两斤装", netWeight: "2斤", price: 79, unitPrice: 39.5 }
+      { id: "saltfield-2-jin-79", label: "两斤装", netWeight: "2斤", price: 79, unitPrice: 39.5 },
+      { id: "saltfield-3-jin-99", label: "三斤装", netWeight: "3斤", price: 99, unitPrice: 33 }
     ],
     sellingPoints: ["有机认证", "无抗认证", "全检合格", "人放天养", "活虾速冻，锁鲜不缩水", "自带鲜甜，肉质紧实"],
     audiences: ["孕妈妈", "宝妈/宝宝辅食", "带娃家庭", "追求食材安全的品质家庭"],
     scenes: ["孕期安心加餐", "宝宝辅食", "白灼虾", "清蒸虾", "家庭日常做菜"],
     logistics: ["顺丰包邮", "48小时内发货", "坏单包赔"],
     source: ".trae/documents/product-prompts.md",
-    sourceVersion: "2025-06-01"
+    sourceVersion: "2026-08-25"
   }
 };
