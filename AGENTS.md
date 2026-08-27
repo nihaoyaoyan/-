@@ -15,7 +15,6 @@
 - 全部页面为纯静态 HTML，浏览器直接打开即可，无构建步骤
 - `workflow-dashboard/index.html` — 工作流看板（v3.8）
 - `note-review-dashboard/dashboard.py` — 笔记数据看板（可重新生成 dashboard_data.json）
-- `content-generator/index.html` — 内容生成器页面
 
 ## 目录与约定
 - `.uploads/` 与 `清洗后关键词/` 是用户原始数据和清洗产物，不要改动

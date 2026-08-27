@@ -7,7 +7,6 @@
 ```
 ├── AGENTS.md                          # 工作区入口规则（必读）
 ├── content-generator/
-│   ├── index.html                     # 交互式生成器页面
 │   ├── data/title_history.json        # 标题历史（schema v4，7天TTL去重）
 │   └── prompts/                       # 6 个子环节提示词
 ├── workflow-dashboard/                # 工作流看板（v3.8）
@@ -42,7 +41,6 @@
 
 - 工作流看板：`workflow-dashboard/index.html`
 - 复盘看板：`note-review-dashboard/index.html`
-- 内容生成器：`content-generator/index.html`
 
 数据看板如需重新生成：
 ```bash
@@ -53,6 +51,7 @@ python3 note-review-dashboard/dashboard.py
 
 | 版本 | 日期 | 更新内容 |
 |------|------|---------|
+| 清理注记 | 2026-08-27 | 删除已废弃的 `content-generator/index.html`（早期交互式生成器，流程已由 workflow-v3.md 取代）；data/ 与 prompts/ 全部保留，不改工作流逻辑，不升版本号 |
 | v3.8 | 2026-08-24 | 海边原著妮妮风格接入 A/B/C 默认底层；保留素人/商家叙事模式；同步生成器、提示词和工作流看板；补充竞店事实隔离与低相似度边界 |
 | v3.7 | 2026-08-24 | 接入去AI味规范：rules-registry 新增第10节（四类症状禁令、正文禁数字罗列卖点硬规则、段落节奏配比、书面词替换表、emoji密度、去AI味四检），Channel A/B/C 生成与检查步骤同步接入，输出清单第6项并入四检；正文字数口径由300-600字统一为300-350字；rules-registry 第4节旧"清单最多3条"条款废止，更新日志顺延为第11节 |
 | v3.7（清理注记） | 2026-08-24 | 工作区清理：删除废弃文档6份、已执行计划稿5份、临时截图9张、分享包4个、早期封面图1张；同步文件地图。不改工作流逻辑，不升版本号 |
