@@ -7,9 +7,9 @@
 ```
 ├── AGENTS.md                          # 工作区入口规则（必读）
 ├── content-generator/
-│   ├── data/title_history.json        # 标题历史（schema v4，7天TTL去重）
+│   ├── data/title_history.json        # 标题历史（schema v5，7天TTL去重）
 │   └── prompts/                       # 6 个子环节提示词
-├── workflow-dashboard/                # 工作流看板（v3.8）
+├── workflow-dashboard/                # 工作流看板（v3.11）
 ├── note-review-dashboard/             # 笔记数据看板 + dashboard.py
 ├── note-review-brief/                 # 复盘摘要页
 ├── 清洗后关键词/                       # 用户原始清洗产物
@@ -21,7 +21,7 @@
 
 | 文件 | 角色 | 说明 |
 |------|------|------|
-| `.trae/documents/workflow-v3.md` | 主工作流 | 三通道 A/B/C 流程，当前 v3.8；默认海边原著妮妮底层风格 |
+| `.trae/documents/workflow-v3.md` | 主工作流 | 三通道 A/B/C 流程，当前 v3.11；默认海边原著妮妮底层风格 |
 | `.trae/documents/rules-registry.md` | 规则登记 | 禁宣规则 + 去AI味规范（第10节） |
 | `.trae/documents/content-workflow-with-structures.md` | 结构底稿 | 结构库与数据参考 |
 | `.trae/documents/product-prompts.md` | 产品配置 | 价格、规格、卖点、物流信息 |
@@ -30,7 +30,9 @@
 
 ## 交付口径
 
-- 正文 300-350 字
+- 正文 180-230 字（含标点和小红书表情码，排除标签及空白字符）
+- 标题 ≤20 字；标签恰好 10 个
+- 妮妮正文按证据选择清单型或连续短行型，并执行标点符号契约
 - 交付前三道闸口：合规检查 → 三感六度（≥3项强）→ 去AI味四检（全过）
 - 默认不出封面，仅记录 cover_type 供胜率统计
 - 默认底层风格：海边原著妮妮；素人口吻 / 商家口吻为叙事模式，可由用户明确指定其他风格覆盖
@@ -51,6 +53,7 @@ python3 note-review-dashboard/dashboard.py
 
 | 版本 | 日期 | 更新内容 |
 |------|------|---------|
+| v3.11 | 2026-08-27 | 重新统计100篇标题/标签与99篇有效正文；修正正文口径为180–230字；新增两种原生格式、标点/表情码契约及消费者/内部区分层输出；同步Skill、提示词与看板 |
 | 清理注记 | 2026-08-27 | 删除已废弃的 `content-generator/index.html`（早期交互式生成器，流程已由 workflow-v3.md 取代）；data/ 与 prompts/ 全部保留，不改工作流逻辑，不升版本号 |
 | v3.8 | 2026-08-24 | 海边原著妮妮风格接入 A/B/C 默认底层；保留素人/商家叙事模式；同步生成器、提示词和工作流看板；补充竞店事实隔离与低相似度边界 |
 | v3.7 | 2026-08-24 | 接入去AI味规范：rules-registry 新增第10节（四类症状禁令、正文禁数字罗列卖点硬规则、段落节奏配比、书面词替换表、emoji密度、去AI味四检），Channel A/B/C 生成与检查步骤同步接入，输出清单第6项并入四检；正文字数口径由300-600字统一为300-350字；rules-registry 第4节旧"清单最多3条"条款废止，更新日志顺延为第11节 |

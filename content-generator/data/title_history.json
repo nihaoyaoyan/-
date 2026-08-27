@@ -658,6 +658,37 @@
       "expires_at": "2026-09-02",
       "base_record_id": "recvtmVU85xpRx",
       "performance": null
+    },
+    {
+      "title": "懒人专属水煮虾仁，省去剥壳的快乐",
+      "product": "虾仁",
+      "spec": "正文未展示规格与价格",
+      "creator": "鲜水湾",
+      "formula": "人群痛点型",
+      "sentence_pattern": "懒人省事体",
+      "structure": "连续短行型",
+      "cover_type": "减脂餐型",
+      "reference": "原创",
+      "seo_keyword": "减脂餐一日三餐",
+      "created_at": "2026-08-27",
+      "expires_at": "2026-09-03",
+      "performance": null
+    },
+    {
+      "title": "别低估100块，虾仁真能安排好几顿",
+      "product": "虾仁",
+      "spec": "正文未展示规格与价格",
+      "creator": "鲜水湾",
+      "formula": "价格冲击型",
+      "sentence_pattern": "购买力反差体（事实纠偏版）",
+      "structure": "连续短行型",
+      "cover_type": "产品+价格型",
+      "reference": "原创",
+      "seo_keyword": "减脂期虾仁",
+      "note_record": "用户原钩子含“100块够吃一个月”；因与当前虾仁份数事实不匹配，成稿改为“能安排好几顿”并在正文明确不硬算一个月",
+      "created_at": "2026-08-27",
+      "expires_at": "2026-09-03",
+      "performance": null
     }
   ]
 }
