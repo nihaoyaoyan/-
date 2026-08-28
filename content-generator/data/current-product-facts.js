@@ -47,8 +47,8 @@ window.XHS_PRODUCT_FACTS = {
     scenes: [],
     logistics: [],
     source: ".trae/documents/product-prompts.md",
-    sourceVersion: "待核验",
-    status: "blocked_until_facts_confirmed"
+    sourceVersion: "待补充",
+    status: "incomplete_non_blocking"
   },
   "三文鱼墩墩": {
     productName: "三文鱼墩墩",

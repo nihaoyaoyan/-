@@ -689,6 +689,55 @@
       "created_at": "2026-08-27",
       "expires_at": "2026-09-03",
       "performance": null
+    },
+    {
+      "title": "坚持抗炎饮食，我冰箱总有虾仁",
+      "product": "虾仁",
+      "spec": "正文未展示规格与价格",
+      "creator": "鲜水湾",
+      "formula": "身份代入型",
+      "sentence_pattern": "饮食习惯分享体",
+      "structure": "清单型",
+      "cover_type": "清爽饮食型",
+      "reference": "原创",
+      "seo_keyword": "抗炎饮食",
+      "note_record": "抗炎饮食主题的历史成稿记录",
+      "created_at": "2026-08-28",
+      "expires_at": "2026-09-04",
+      "performance": null
+    },
+    {
+      "title": "有机认证摆在这，盐田虾怎么没人问",
+      "product": "盐田虾",
+      "spec": "正文未展示规格与价格",
+      "creator": "鲜水湾",
+      "formula": "资质反差型",
+      "sentence_pattern": "认证证据体",
+      "structure": "清单型",
+      "cover_type": "产品资质型",
+      "reference": "原创",
+      "seo_keyword": "有机盐田虾",
+      "note_record": "将有机认证与无抗认证设为主卖点的历史成稿记录",
+      "created_at": "2026-08-28",
+      "expires_at": "2026-09-04",
+      "performance": null
+    },
+    {
+      "title": "凭什么养殖虾卖40，有机盐田虾无人问津",
+      "product": "盐田虾",
+      "spec": "正文未展示规格与价格",
+      "creator": "鲜水湾",
+      "formula": "资质价格反差型",
+      "sentence_pattern": "用户原题锁定",
+      "structure": "清单型",
+      "cover_type": "产品资质型",
+      "reference": "原创",
+      "seo_keyword": "有机盐田虾",
+      "user_locked_title": true,
+      "note_record": "用户原题逐字锁定；正文突出有机认证、无抗认证、人放天养与口感信息",
+      "created_at": "2026-08-28",
+      "expires_at": "2026-09-04",
+      "performance": null
     }
   ]
 }

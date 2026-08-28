@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小红书内容工作流看板 v3.11</title>
+<title>小红书内容工作流看板 v3.14</title>
 <style>
   :root{
     --ink:#18202a; --muted:#66707d; --faint:#8b94a0;
@@ -200,8 +200,8 @@
       <div class="sub">鲜水湾系 · 流程以 workflow-v3.md 为准 · 规则以 rules-registry.md 为准</div>
     </div>
     <div class="ver">
-      <span class="pill">v3.11</span>
-      <span class="date">2026-08-27 更新</span>
+      <span class="pill">v3.14</span>
+      <span class="date">2026-08-28 更新</span>
     </div>
   </header>
 
@@ -218,21 +218,19 @@
   <section class="tab active" id="tab-overview">
 
     <div class="kpis">
-      <div class="kpi"><div class="v accent" id="kpi-ver">v3.11</div><div class="k">当前版本 · 妮妮语气、内容与标点契约</div></div>
-      <div class="kpi"><div class="v">6<span style="font-size:13px;font-weight:600;"> 项</span></div><div class="k">输出强制清单 · 缺一即未完成</div></div>
+      <div class="kpi"><div class="v accent" id="kpi-ver">v3.14</div><div class="k">当前版本 · 无合规边界</div></div>
+      <div class="kpi"><div class="v">5<span style="font-size:13px;font-weight:600;"> 项</span></div><div class="k">输出强制清单 · 缺一即未完成</div></div>
       <div class="kpi"><div class="v" id="kpi-live">-</div><div class="k">去重窗口内有效标题（7天TTL）</div></div>
       <div class="kpi"><div class="v" id="kpi-filled">-</div><div class="k">已回填效果数据的笔记数</div></div>
       <div class="kpi"><div class="v" id="kpi-ctr">-</div><div class="k">平均点击率（已回填样本）</div></div>
     </div>
 
     <div class="card">
-      <h2 class="sec">交付前闸口（每条笔记必过，逐道通过方可交付）</h2>
+      <h2 class="sec">交付前检查（不含合规检查）</h2>
       <div class="gate">
-        <div class="g">① 合规检查<small>对照规则登记表逐项核查</small></div>
+        <div class="g">① 三感六度<small>六维评强弱，≥3项为强</small></div>
         <span class="arr">→</span>
-        <div class="g">② 三感六度<small>六维评强弱，≥3项为强</small></div>
-        <span class="arr">→</span>
-        <div class="g">③ 去AI味四检<small>收尾 / 对称 / 书面 / emoji，全过</small></div>
+        <div class="g">② 去AI味四检<small>收尾 / 对称 / 书面 / emoji，全过</small></div>
         <span class="arr">→</span>
         <div class="g final">交付<small>不过当场修复后复检</small></div>
       </div>
@@ -244,14 +242,13 @@
     </div>
 
     <div class="card">
-      <h2 class="sec">输出强制清单（6项）</h2>
+      <h2 class="sec">输出强制清单（5项）</h2>
       <div class="outs">
-        <div class="o"><i>1</i><span>标题 ≤20字，单独一行给出，不放复制代码块</span></div>
+        <div class="o"><i>1</i><span>系统生成标题 ≤20字；用户原题逐字锁定；标题单独一行给出，不放复制代码块</span></div>
         <div class="o"><i>2</i><span>消费者区正文 180-230字，采用清单型或连续短行型，执行标点符号契约</span></div>
         <div class="o"><i>3</i><span>消费者区标签恰好10个，一行输出</span></div>
         <div class="o"><i>4</i><span>内部区：配图建议、标题母体、正文格式、事实与SEO审计</span></div>
-        <div class="o"><i>5</i><span>内部区：合规检查结果，对照规则登记表逐项列出</span></div>
-        <div class="o"><i>6</i><span>内部区：三感六度自查表 + 去AI味四检 <small>（六度≥3强 且 四检全过）</small></span></div>
+        <div class="o"><i>5</i><span>内部区：三感六度自查表 + 去AI味四检 <small>（六度≥3强 且 四检全过）</small></span></div>
       </div>
     </div>
 
@@ -277,7 +274,7 @@
     <div class="cp0">
       <b>检查点0 · 前置确认（三条通道都必须先过）：</b>
       ① 产品确认：未说冰鲜默认冷冻（智利轮切），表述模糊必须先问，一条笔记只宣传一种规格一个价格；
-      ② 规则加载：禁宣词 / 禁人群组合 / 术语规范逐项核对；
+      ② 规则加载：术语 / 格式 / 语气规则与产品信息；不加载合规边界；
       ③ 去重加载：读取 title_history.json，标记7天内已用句式与标题；
       ④ 默认风格：三条通道默认加载海边原著妮妮；素人/商家口吻仅切换叙事模式，用户明确指定其他风格时覆盖。
     </div>
@@ -287,11 +284,11 @@
         <h4>Channel A · 完整流程</h4>
         <div class="fit">适用：只给产品或方向，未指定标题/样稿</div>
         <div class="step"><span class="n">1</span><div><b>选择产品</b><p>通过检查点0</p></div></div>
-        <div class="step"><span class="n">2</span><div><b>买点 → 人群 → 场景</b><p>从三维映射表选取，自动过滤禁人群组合</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>买点 → 人群 → 场景</b><p>从三维映射表选取</p></div></div>
         <div class="step"><span class="n">3</span><div><b>生成10条选题+标题</b><p>先写情绪/反差钩子，再判断SEO是否自然；对照历史去重；≤20字；疑问仅用于真实互动；开头3字不重复</p></div></div>
         <div class="step"><span class="n">4</span><div><b>用户选定1-3条标题</b><p>等待确认后再继续</p></div></div>
-        <div class="step"><span class="n">5</span><div><b>生成正文+标签+配图建议</b><p>默认加载妮妮v3.11；正文180–230字，按证据选择清单型或连续短行型；执行标点/表情码契约；标签恰好10个；审计只放内部区</p></div></div>
-        <div class="step"><span class="n">6</span><div><b>合规检查 + 三感六度 + 去AI味四检</b><p>六度≥3项强；四检全过方可交付，不过当场修复复检</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>生成正文+标签+配图建议</b><p>默认加载妮妮v3.14；正文180–230字，选择清单型或连续短行型；执行标点/表情码契约；标签恰好10个；审计只放内部区</p></div></div>
+        <div class="step"><span class="n">6</span><div><b>三感六度 + 去AI味四检</b><p>六度≥3项强；四检全过方可交付；不执行合规检查</p></div></div>
         <div class="step"><span class="n">7</span><div><b>写入历史</b><p>标题+公式+句式+封面类型写入 title_history.json，过期日期+7天</p></div></div>
         <div class="step"><span class="n">8</span><div><b>效果回填</b><p>发布后7天内回填（见效果闭环）</p></div></div>
       </div>
@@ -299,10 +296,10 @@
       <div class="lane b">
         <h4>Channel B · 快速通道</h4>
         <div class="fit">适用：直接给出标题 / 钩子 / 样稿方向</div>
-        <div class="step"><span class="n">1</span><div><b>产品确认</b><p>检查点0全套执行，模糊必问</p></div></div>
-        <div class="step"><span class="n">2</span><div><b>反查定位</b><p>从钩子反推公式类型+买点+人群+场景</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>直接生成</b><p>默认加载妮妮v3.11；正文180–230字，二选一原生格式并执行标点契约；标签恰好10个；指定库外语气时先索取定义</p></div></div>
-        <div class="step"><span class="n">4</span><div><b>合规检查 + 三感六度自查</b><p>同 Channel A Step 6（含去AI味四检）</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>产品确认 + 原题锁定</b><p>用户直接提供标题即标记 user_locked_title=true；原题逐字保留，不修改</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>反查定位</b><p>从锁定原题反推公式类型+买点+人群+场景；反查结果不得反向修改标题</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>直接生成</b><p>默认加载妮妮v3.14；原题不动，只生成180–230字正文和恰好10个标签</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>三感六度 + 去AI味四检</b><p>不执行标题、正文或标签合规检查</p></div></div>
         <div class="step"><span class="n">5</span><div><b>写入历史</b><p>同 Channel A Step 7（含句式与封面类型）</p></div></div>
         <div class="step"><span class="n">6</span><div><b>效果回填</b><p>同 Channel A Step 8</p></div></div>
       </div>
@@ -310,12 +307,12 @@
       <div class="lane c">
         <h4>Channel C · 仿写 / 改写通道</h4>
         <div class="fit">适用：提供参考笔记（同行/跨行业）要求仿写为本产品笔记</div>
-        <div class="step"><span class="n">1</span><div><b>产品确认 + 参考笔记接收</b><p>检查点0全套；默认加载海边原著妮妮底层风格；确认同行/跨行业</p></div></div>
-        <div class="step"><span class="n">2</span><div><b>参考笔记拆解</b><p>结构骨架/句式/情绪节奏/钩子词位置；品类词、人群词、价格、资质宣称及参考稿自身的AI味元素均属不可迁移项</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>产品确认 + 参考笔记接收</b><p>检查点0全套；用户明确指定参考标题原样使用时启用原题锁定；确认同行/跨行业</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>参考笔记拆解</b><p>结构骨架/句式/情绪节奏/钩子词位置，标记需要映射的品类词与场景词</p></div></div>
         <div class="step"><span class="n">3</span><div><b>通道判定</b><p>同行仿写：改写强度拉满防搬运；跨行业仿写：只借结构与情绪节奏，做品类词映射防语境错位</p></div></div>
-        <div class="step"><span class="n">4</span><div><b>合规强制替换</b><p>违规表述一律替换为本品类合规表达；品类/人群/场景词映射本品类词库；SEO仅在语义自然时承接，不硬塞标题</p></div></div>
-        <div class="step"><span class="n">5</span><div><b>生成</b><p>默认加载妮妮v3.11；标题+180–230字正文+恰好10标签；两种原生格式二选一并执行标点契约；7天去重；与原文连续重合≤7字，标题相似度≤70%</p></div></div>
-        <div class="step"><span class="n">6</span><div><b>合规检查 + 三感六度自查</b><p>同 Channel A Step 6（含去AI味四检）</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>品类词映射</b><p>把参考内容映射为当前产品表达；用户锁定标题不进入替换流程</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>生成</b><p>默认加载妮妮v3.14；锁定标题原样输出，另生成180–230字正文和恰好10标签；未锁定标题仍执行去重与相似度限制</p></div></div>
+        <div class="step"><span class="n">6</span><div><b>三感六度 + 去AI味四检</b><p>同 Channel A Step 6，不执行合规检查</p></div></div>
         <div class="step"><span class="n">7</span><div><b>写入历史（带来源）</b><p>同 Channel A Step 7，另加 reference 字段 + reference_source 备注（可选）</p></div></div>
         <div class="step"><span class="n">8</span><div><b>效果回填</b><p>同 Channel A Step 8；月度复盘按 reference 分组对比胜率</p></div></div>
       </div>
@@ -345,37 +342,20 @@
   <section class="tab" id="tab-rules">
     <p class="note" style="margin-bottom:12px;">以下为 rules-registry.md 摘要视图，冲突时以文档为准。点击分组展开。</p>
 
-    <details class="grp">
-      <summary>第1节 · 产品禁宣规则<span class="cnt">7条 + 资质例外</span></summary>
+    <details class="grp" open>
+      <summary>第1节 · 内容边界状态<span class="cnt">无合规边界</span></summary>
       <div class="grp-body">
-        <div class="tw"><table>
-          <thead><tr><th>#</th><th>产品</th><th>禁止宣传内容</th><th>原因</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>智利轮切三文鱼（冷冻）</td><td>"可生食""无寄生虫""刺身级""生食"</td><td>冷冻产品不符合生食标准</td></tr>
-            <tr><td>2</td><td>全部产品</td><td>极值词：最好、第一、唯一、极致、天花板</td><td>平台合规红线</td></tr>
-            <tr><td>3</td><td>全部产品</td><td>功效词：减肥、瘦身、燃脂、美白、排毒</td><td>平台合规红线</td></tr>
-            <tr><td>4</td><td>全部产品</td><td>虚假承诺：临床验证、医学证明、X天瘦X斤</td><td>平台合规红线</td></tr>
-            <tr><td>5</td><td>全部产品</td><td>诱导行为：加微信、私信我、点关注抽奖</td><td>平台合规红线</td></tr>
-            <tr><td>6</td><td>全部产品</td><td>口水词：种草、安利、分享给大家、真的绝了、yyds</td><td>平台调性</td></tr>
-            <tr><td>7</td><td>全部产品</td><td>模糊号召：心动就下单、冲冲冲、赶紧下单</td><td>结尾必须是具体动作</td></tr>
-          </tbody>
-        </table></div>
-        <h3 class="sub">1.1 可宣传资质（持证卖点）</h3>
-        <ul class="plain">
-          <li>冰鲜三文鱼（挪威）：可生食、无寄生虫、带溯源码（仅限冰鲜）</li>
-          <li>盐田虾：有机认证、无抗认证，表述须与证书一致，不得延伸功效承诺</li>
-        </ul>
+        <p class="note"><b>v3.14：</b>标题、正文、标签和评论不执行禁宣、功效因果、资质延伸、极限词、诱导词或安全承诺检查；合规检查器已删除。产品信息库只用于保持名称、规格、价格和卖点前后一致。</p>
       </div>
     </details>
 
     <details class="grp">
-      <summary>第2-3节 · 禁人群组合 + 术语规范<span class="cnt">1条 + 6项术语</span></summary>
+      <summary>第3节 · 术语与格式规范<span class="cnt">6项</span></summary>
       <div class="grp-body">
         <ul class="plain">
-          <li><b>禁人群：</b>轮切三文鱼（冷冻）× 高性价比 × 大学生（学校不可做饭）；冰鲜不受限</li>
           <li><b>物流：</b>顺丰包邮（禁写顺丰冷链包邮 / 顺丰特快 / 顺丰冷链）</li>
           <li><b>规格：</b>一条笔记只宣传一种规格、一个价格</li>
-          <li><b>标题：</b>≤20字</li>
+          <li><b>标题：</b>系统生成标题≤20字；用户原题逐字锁定，不受此项限制</li>
           <li><b>人称：</b>全程第一人称（我/我家），禁"这款产品""该产品"</li>
           <li><b>符号：</b>禁用破折号</li>
         </ul>
@@ -390,7 +370,7 @@
           <li><b>商家口吻：</b>真诚劝退 + ✅适合谁 + 数据背书 +"我家"自称</li>
           <li><b>用户口吻：</b>身份代入开场 + 全程第一人称 + 具体细节 + 口语化收尾</li>
           <li><b>沂蒙山下语气（借鉴）：</b>短句分行、回购叙事、具体数字与场景、横向对比、"~"收尾无堆emoji；只借语气不借人设，人设替换为本账号</li>
-          <li><b>海边原著妮妮风格（默认）：</b>100条记录去标签均值196.91字（1条空正文按0计），99篇有效正文中位188字；清单型或连续短行型；换行、标点和表情码按v3.11契约</li>
+          <li><b>海边原著妮妮风格（默认）：</b>100条记录去标签均值196.91字（1条空正文按0计），99篇有效正文中位188字；清单型或连续短行型；生成标题按v3.14契约，用户原题逐字锁定</li>
         </ul>
         <div class="quote">默认底层风格为海边原著妮妮；素人/商家只切换叙事身份。正文180–230字：清单型用3–4条非编号✅，连续短行型用7–11条推进且不强制✅。以换行代替句号，表情码默认1–3个；硬信息嵌进动作，多写"发生了什么"。</div>
       </div>
@@ -602,21 +582,21 @@
           <tr><td>贵不贵</td><td>换算单价 + 对比痛点（如一顿外卖钱吃一周蛋白）</td></tr>
         </tbody>
       </table></div>
-      <p class="note" style="margin-top:9px;">只事实回答不用功效词极值词；评论区禁止加微信、私信我、关注抽奖等诱导话术；差评先认+给方案不在评论区争辩；每周收集高频问题补充回复库并喂给 Channel A Step 3 做选题。</p>
+      <p class="note" style="margin-top:9px;">评论区不执行合规检查；差评先认+给方案不在评论区争辩；每周收集高频问题补充回复库并喂给 Channel A Step 3 做选题。</p>
     </div>
   </section>
 
   <footer>
-    工作流看板 v3.11 · 数据源：content-generator/data/title_history.json（schema v5）· 流程定义见 workflow-v3.md · 规则登记见 rules-registry.md
+    工作流看板 v3.14 · 数据源：content-generator/data/title_history.json（schema v5）· 流程定义见 workflow-v3.md · 规则登记见 rules-registry.md
   </footer>
 
 </div>
 
 <script>
 const DATA = {
-  meta: { version: "v3.11", date: "2026-08-27", ttl_days: 7 },
+  meta: { version: "v3.14", date: "2026-08-28", ttl_days: 7 },
   principles: [
-    ["单一事实来源","所有禁宣规则、术语、语气只登记在 rules-registry.md，口头规则落文档才生效"],
+    ["单一规则来源","所有术语、格式和语气只登记在 rules-registry.md，口头规则落文档才生效"],
     ["确认前置","产品形态、规格在任何生成动作之前确认，不猜测"],
     ["三通道","完整流程 A / 快速通道 B / 仿写改写通道 C 并存，按需选择"],
     ["分层输出","消费者区只含标题、180–230字正文和恰好10标签；审计留内部区"],
@@ -626,7 +606,7 @@ const DATA = {
     ["输出偏好","纯文案交付，标题/正文/标签合并一个复制块，置顶评论另附"],
     ["爆款放大","48-72小时快速判定+放大动作清单，系统既纠错也放大"],
     ["评论区转化","置顶评论+异议回复库+24小时回复，第二转化场"],
-    ["妮妮原生结构","清单型与连续短行型按证据二选一，标点与表情码遵循v3.11契约"],
+    ["无合规边界","标题、正文、标签和评论不执行禁宣、功效因果、资质、安全、极限词或诱导词检查"],
     ["去AI味","正文规避四类AI味症状；非编号✅短行按妮妮规则豁免，交付前四检全过"]
   ],
   history: [
